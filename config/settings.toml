@@ -1,0 +1,33 @@
+# Global settings. Paths are relative to the project root.
+
+production_model = "tev1:4b"          # used when --model is not given
+
+# One block per input kind. Each kind has its own versioned prompt file, reference set,
+# stored subjects, calibration and production pointer. Pick one with --kind (default person).
+
+[kinds.person]                         # notes about a person -> interests
+prompt_file = "config/prompts/v1.json"
+fields = ["note"]                      # other keys are ignored (and do not change input_hash)
+id_key = "person_id"
+max_field_chars = 1000                 # longer values are cut at a word boundary; recorded
+reference = "data/reference.jsonl"
+[kinds.person.field_weights]
+note = 1.0
+
+[kinds.event]                          # event title + its occasion -> gift a guest would bring
+prompt_file = "config/prompts/event-v1.json"
+fields = ["event_title", "occasion_title", "occasion_type"]
+id_key = "event_id"
+max_field_chars = 300
+reference = "data/reference_event.jsonl"
+
+[storage]
+path = "data/noteprior.sqlite"
+
+[gate]
+min_top1_agreement = 0.90              # same top category
+min_top3_overlap_rate = 0.95           # share of inputs with >= 2 shared top-3 categories
+top3_min_shared = 2
+max_score_diff = 0.15                  # per-category |p_prod - p_cand|
+min_score_diff_rate = 0.90             # share of inputs whose largest per-category diff is <= max_score_diff
+min_no_signal_agreement = 0.90

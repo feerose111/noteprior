@@ -1,0 +1,23 @@
+# Same Tev1 4B, but pretending it can only take 12 options per question (4 groups of 10)
+# and has no native yes/no question. Used to test the generic option-splitting and the gate.
+id = "tev1:4b/g12"
+adapter = "ollama_systemone"
+
+[endpoint]
+url = "http://localhost:11434/v1/systemone"
+model = "tev1:4b"
+keep_alive = "30m"
+timeout_s = 180
+retries = 3
+backoff_s = 2.0
+
+[capabilities]
+max_options_per_question = 12
+max_questions_per_request = 64
+max_input_tokens = 1500
+returns_probabilities = true
+native_yes_no = false
+
+[scoring]
+final_round = true
+final_round_k = 5

@@ -1,0 +1,16 @@
+{"event_id": "m01", "event_title": "Barbeque at Ron's house", "occasion_title": "Ron's birthday", "occasion_type": "birthday", "expect": "Patio, Lawn & Garden (grill tools) + Grocery & Gourmet Food (drinks, meat)"}
+{"event_id": "m02", "event_title": "Holi party with colours and sweets", "occasion_title": "Holi", "occasion_type": "holiday", "expect": "Grocery & Gourmet Food (sweets) + maybe Toys & Games / Arts (colours)"}
+{"event_id": "m03", "event_title": "Christmas dinner", "occasion_title": "Christmas", "occasion_type": "holiday", "expect": "Grocery & Gourmet Food / Home & Kitchen (decor)"}
+{"event_id": "m04", "event_title": "Night out", "expect": "no_signal (standalone event, nothing gift-specific)"}
+{"event_id": "m05", "event_title": "Birthday party", "occasion_title": "Firoj's birthday", "occasion_type": "birthday", "expect": "no_signal (generic birthday)"}
+{"event_id": "m06", "event_title": "Trekking to Poon Hill", "occasion_title": "Firoj's birthday", "occasion_type": "birthday", "expect": "Sports & Outdoors"}
+{"event_id": "m07", "event_title": "Tika and family lunch", "occasion_title": "Dashain", "occasion_type": "holiday", "expect": "unclear: Grocery (sweets) / Clothing (new clothes) or no_signal"}
+{"event_id": "m08", "event_title": "Laxmi puja and deusi bhailo night", "occasion_title": "Tihar", "occasion_type": "holiday", "expect": "Home & Kitchen (lights, diyas) + Grocery (sweets)"}
+{"event_id": "m09", "event_title": "Candle light dinner", "occasion_title": "10th wedding anniversary", "occasion_type": "anniversary", "expect": "Home & Kitchen (candles) / Clothing, Shoes & Jewelry"}
+{"event_id": "m10", "event_title": "Pool party", "occasion_title": "Summer break", "expect": "Sports & Outdoors / Toys & Games (pool toys)"}
+{"event_id": "m11", "event_title": "Welcome home party for the baby", "occasion_title": "Sita's baby girl", "occasion_type": "celebration", "expect": "Baby"}
+{"event_id": "m12", "event_title": "Karaoke night", "occasion_title": "New Year's Eve", "occasion_type": "holiday", "expect": "Electronics / Musical Instruments (mic, speaker)"}
+{"event_id": "m13", "event_title": "New flat warming", "occasion_title": "Anil moves in", "expect": "Home & Kitchen (+ Kitchen & Dining)"}
+{"event_id": "m14", "event_title": "Football watch party", "occasion_title": "World Cup final", "expect": "Sports Collectibles / Grocery (snacks) / Sports & Outdoors"}
+{"event_id": "m15", "event_title": "Graduation party", "occasion_title": "Kiran graduates", "occasion_type": "celebration", "expect": "unclear: Office Products / Clothing (watch) / no_signal"}
+{"occasion_title": "Mom's birthday", "occasion_type": "birthday", "event_id": "m16", "expect": "no_signal (occasion only, no event)"}

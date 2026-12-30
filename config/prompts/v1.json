@@ -1,0 +1,185 @@
+{
+  "prompt_version": "v1",
+  "categories_version": "amazon-categories-2026-04-03",
+  "taxonomy_file": "amazon-categories-2026-04-03.csv",
+  "_comment": "Fixed asking procedure for every model. Any change to this file must bump prompt_version.",
+  "categories": [
+    {
+      "name": "Grocery & Gourmet Food",
+      "description": "food, drinks, coffee, tea, snacks, candy, cooking ingredients"
+    },
+    {
+      "name": "Kitchen & Dining",
+      "description": "cookware, coffee makers, mugs, drinkware, kitchen gadgets, tableware"
+    },
+    {
+      "name": "Home & Kitchen",
+      "description": "home decor, bedding, furniture, candles, storage, cleaning, seasonal decor"
+    },
+    {
+      "name": "Health & Household",
+      "description": "vitamins, supplements, wellness, medical supplies, household essentials"
+    },
+    {
+      "name": "Beauty & Personal Care",
+      "description": "skincare, makeup, hair care, fragrance, grooming, nail care"
+    },
+    {
+      "name": "Clothing, Shoes & Jewelry",
+      "description": "apparel, shoes, jewelry, watches, handbags, accessories"
+    },
+    {
+      "name": "Baby",
+      "description": "baby gear, nursery, feeding, diapers, baby gifts"
+    },
+    {
+      "name": "Pet Supplies",
+      "description": "products for dogs, cats, fish, birds and other pets"
+    },
+    {
+      "name": "Patio, Lawn & Garden",
+      "description": "gardening, plants, outdoor furniture, grills, yard tools"
+    },
+    {
+      "name": "Tools & Home Improvement",
+      "description": "power and hand tools, hardware, lighting, home repair"
+    },
+    {
+      "name": "Appliances",
+      "description": "large and small household appliances, laundry, refrigeration"
+    },
+    {
+      "name": "Arts, Crafts & Sewing",
+      "description": "art supplies, painting, knitting, sewing, scrapbooking, craft kits"
+    },
+    {
+      "name": "Office Products",
+      "description": "office and school supplies, stationery, pens, notebooks, desk items"
+    },
+    {
+      "name": "Handmade Products",
+      "description": "handcrafted, artisan and personalized items"
+    },
+    {
+      "name": "Unique Finds",
+      "description": "quirky, novelty and unusual items"
+    },
+    {
+      "name": "Gift Cards",
+      "description": "gift cards and e-gift cards"
+    },
+    {
+      "name": "Industrial & Scientific",
+      "description": "lab equipment, professional and industrial supplies"
+    },
+    {
+      "name": "Automotive",
+      "description": "car parts, car accessories, car care, motorcycle gear"
+    },
+    {
+      "name": "Sports & Outdoors",
+      "description": "exercise, fitness, camping, hiking, fishing, team sports, cycling"
+    },
+    {
+      "name": "Toys & Games",
+      "description": "toys, board games, puzzles, dolls, building sets, kids' games"
+    },
+    {
+      "name": "Electronics",
+      "description": "headphones, speakers, TVs, cameras, wearables, gadgets"
+    },
+    {
+      "name": "Computers & Accessories",
+      "description": "laptops, PCs, monitors, keyboards, computer parts"
+    },
+    {
+      "name": "Cell Phones & Accessories",
+      "description": "smartphones, phone cases, chargers, phone accessories"
+    },
+    {
+      "name": "Camera & Photo Products",
+      "description": "cameras, lenses, photography gear, photo accessories"
+    },
+    {
+      "name": "Amazon Devices & Accessories",
+      "description": "Kindle, Echo, Fire TV and other Amazon devices"
+    },
+    {
+      "name": "Amazon Renewed",
+      "description": "refurbished and renewed electronics and devices"
+    },
+    {
+      "name": "Video Games",
+      "description": "video games, consoles, gaming accessories"
+    },
+    {
+      "name": "Apps & Games",
+      "description": "mobile apps and app-store games"
+    },
+    {
+      "name": "Software",
+      "description": "computer software, productivity, security, design programs"
+    },
+    {
+      "name": "Books",
+      "description": "printed books of all genres"
+    },
+    {
+      "name": "Kindle Store",
+      "description": "e-books and digital reading"
+    },
+    {
+      "name": "Audible Books & Originals",
+      "description": "audiobooks and podcasts"
+    },
+    {
+      "name": "Movies & TV",
+      "description": "movies, TV shows, DVDs, Blu-ray, streaming video"
+    },
+    {
+      "name": "CDs & Vinyl",
+      "description": "music CDs and vinyl records"
+    },
+    {
+      "name": "Digital Music",
+      "description": "digital music albums and songs"
+    },
+    {
+      "name": "Musical Instruments",
+      "description": "guitars, keyboards, drums, music recording gear"
+    },
+    {
+      "name": "Digital Educational Resources",
+      "description": "digital learning materials and courses"
+    },
+    {
+      "name": "Collectible Coins",
+      "description": "coins and currency collecting"
+    },
+    {
+      "name": "Entertainment Collectibles",
+      "description": "movie, music and pop culture memorabilia"
+    },
+    {
+      "name": "Sports Collectibles",
+      "description": "sports memorabilia, trading cards, signed items"
+    }
+  ],
+  "instructions": {
+    "category_choice": "The state is a note about a person's likes, habits or interests. Which Amazon top-level category would products matching this preference most likely come from?",
+    "final_choice": "The state is a note about a person's likes, habits or interests. Which Amazon top-level category would products matching this preference most likely come from?",
+    "none_option": "None of these categories fit the preference.",
+    "option_format": "{name}: {description}",
+    "signal": "Does this note reveal any interest, hobby, habit, taste or need that could guide what product to buy as a gift for this person?"
+  },
+  "segmentation": {
+    "_comment": "Free text is scored as a whole and also clause by clause, so several interests in one note keep their own share.",
+    "split_regex": "[;\\n]|,(?!\\d)|\\.(?=\\s|$)|\\s+(?:and|but|also|plus|as well as)\\s+|\\s&\\s",
+    "min_clause_chars": 3,
+    "max_clauses": 6
+  },
+  "scoring": {
+    "whole_weight": 0.25,
+    "final_round_combine": "mean"
+  }
+}

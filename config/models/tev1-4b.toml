@@ -1,0 +1,22 @@
+# Tev1 4B (Q8) via Ollama's decision endpoint.
+id = "tev1:4b"
+adapter = "ollama_systemone"
+
+[endpoint]
+url = "http://localhost:11434/v1/systemone"
+model = "tev1:4b"
+keep_alive = "30m"
+timeout_s = 180
+retries = 3
+backoff_s = 2.0
+
+[capabilities]
+max_options_per_question = 24
+max_questions_per_request = 64
+max_input_tokens = 1500           # Tev1 trained on inputs up to ~1,500 tokens; Ollama num_ctx is 2048
+returns_probabilities = true
+native_yes_no = true              # Tev1 has a "noul" (true/false probability) question type
+
+[scoring]
+final_round = false               # 4B is accurate from round 1; see README for the measurement
+final_round_k = 5

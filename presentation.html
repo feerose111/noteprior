@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event and occasion prior</title>
+<style>
+  :root {
+    --bg: #eef0f3; --paper: #ffffff; --ink: #191919; --ink-2: #5f6368; --line: #e1e3e7;
+    --blue: #257de0; --blue-soft: #e8f1fc; --track: #eef1f5; --amber: #a15c00; --amber-soft: #fff4e5;
+    --green: #1e7a46;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
+
+  #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center; }
+  .slide { position: absolute; inset: 0; background: var(--paper); border-radius: 18px;
+           box-shadow: 0 10px 40px rgba(0,0,0,.08); padding: 60px 80px; display: none; flex-direction: column; }
+  .slide.on { display: flex; }
+
+  .kicker { font-size: 16px; font-weight: 600; color: var(--blue); margin-bottom: 12px; }
+  h1 { font-size: 56px; line-height: 1.1; margin: 0 0 20px; letter-spacing: -0.02em; }
+  h2 { font-size: 38px; line-height: 1.15; margin: 0 0 24px; letter-spacing: -0.01em; }
+  p.lead { font-size: 23px; line-height: 1.45; color: var(--ink-2); margin: 0; max-width: 1040px; }
+  b.k { color: var(--ink); }
+  .muted { color: var(--ink-2); }
+
+  .cols { display: grid; gap: 24px; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .grow { flex: 1; align-content: center; }
+
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; background: var(--paper); }
+  .card.soft { background: var(--blue-soft); border-color: transparent; }
+  .card.warn { background: var(--amber-soft); border-color: transparent; }
+  .card h3 { margin: 0 0 8px; font-size: 22px; }
+  .card p { margin: 0; font-size: 18px; line-height: 1.45; color: var(--ink-2); }
+  .tag { display: inline-block; font-size: 14px; font-weight: 600; color: var(--ink-2); background: var(--track);
+         border-radius: 999px; padding: 4px 12px; margin-bottom: 10px; }
+  .card.soft .tag, .card.warn .tag { background: #fff; }
+
+  .ev { font-size: 24px; font-weight: 600; line-height: 1.3; }
+  .occ { font-size: 17px; color: var(--ink-2); margin-top: 4px; }
+
+  .bars { display: grid; gap: 12px; }
+  .bar { display: grid; grid-template-columns: 220px 1fr 70px; align-items: center; gap: 14px; font-size: 18px; }
+  .bar .name { text-align: right; }
+  .bar .track { height: 26px; background: var(--track); border-radius: 4px; display: block; }
+  .bar .fill { height: 100%; background: var(--blue); border-radius: 4px; display: block; }
+  .bar .fill.dim { opacity: .4; }
+  .bar .val { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .bar:hover .fill { filter: brightness(1.1); }
+
+  .arrow { font-size: 40px; color: var(--ink-2); align-self: center; text-align: center; }
+  .step { width: 38px; height: 38px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700;
+          display: grid; place-items: center; font-size: 18px; margin-bottom: 12px; }
+
+  /* gift list */
+  .gifts { display: grid; gap: 8px; margin-top: 6px; }
+  .gift { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; font-size: 17px;
+          border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--paper); }
+  .gift .r { font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .gift .d { font-size: 14px; color: var(--ink-2); }
+  .gift.up { border-color: var(--blue); }
+  .gift.down { opacity: .5; }
+
+  .stat .v { font-size: 50px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat .k { font-size: 18px; color: var(--ink-2); line-height: 1.4; }
+  .note { font-size: 16px; color: var(--ink-2); margin-top: auto; }
+
+  .time { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; margin-top: 10px; }
+  .time::before { content: ""; position: absolute; left: 6%; right: 6%; top: 19px; height: 3px; background: var(--line); }
+  .tp { position: relative; text-align: center; padding: 0 12px; }
+  .tp .dot { width: 40px; height: 40px; border-radius: 50%; background: var(--paper); border: 3px solid var(--blue);
+             margin: 0 auto 14px; display: grid; place-items: center; font-weight: 700; color: var(--blue); }
+  .tp.user .dot { background: var(--blue); color: #fff; }
+  .tp h3 { font-size: 20px; margin: 0 0 6px; }
+  .tp p { font-size: 16px; color: var(--ink-2); margin: 0; line-height: 1.4; }
+  .when { font-size: 14px; font-weight: 600; color: var(--blue); margin-bottom: 4px; }
+
+  #bar { position: fixed; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 8px; z-index: 5; }
+  #bar button { width: 11px; height: 11px; border-radius: 50%; border: 0; background: #c4c8ce; cursor: pointer; padding: 0; }
+  #bar button.on { background: var(--blue); }
+  #num { position: fixed; right: 20px; bottom: 10px; font-size: 13px; color: var(--ink-2); }
+  .hint { position: fixed; left: 20px; bottom: 10px; font-size: 13px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 ============================================================ -->
+<section class="slide">
+  <div style="margin-top:auto">
+    <div class="kicker">Progress update · December 2026</div>
+    <h1>Event and occasion prior<br>for gift recommendation</h1>
+    <p class="lead">What we built, what it gives the recommendation system, and what it costs to run.</p>
+  </div>
+  <p class="note" style="margin-top:auto">Use ← → or click to move between slides</p>
+</section>
+
+<!-- 2 ============================================================ -->
+<section class="slide">
+  <div class="kicker">Why</div>
+  <h2>The recommendation system needs to know which kinds of gifts fit an event</h2>
+  <div class="cols c2 grow">
+    <div class="card">
+      <span class="tag">Already exists</span>
+      <h3>Population prior</h3>
+      <p>How likely each Amazon department is, based on what people buy overall. The same for every event.</p>
+    </div>
+    <div class="card soft">
+      <span class="tag">What we built</span>
+      <h3>Event prior</h3>
+      <p>How likely each Amazon department is <b class="k">for this specific event and occasion</b>.</p>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:24px">The event prior is an input for the recommendation system's <b class="k">occasion score</b>, so it can recommend gifts relevant to the occasion.</p>
+</section>
+
+<!-- 3 ============================================================ -->
+<section class="slide">
+  <div class="kicker">What goes in, what comes out</div>
+  <h2>Event text in, a probability for each of 40 departments out</h2>
+  <div class="cols grow" style="grid-template-columns: 0.8fr 60px 1.4fr">
+    <div class="card soft">
+      <span class="tag">In: what the user entered</span>
+      <p style="font-size:17px">Event title</p><div class="ev">Camping weekend</div>
+      <p style="font-size:17px;margin-top:10px">Occasion</p><div class="ev" style="font-size:20px">Ram's birthday · birthday</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <span class="tag">Out: event prior</span>
+      <div class="bars" style="margin-top:8px">
+        <div class="bar" title="Sports & Outdoors: 87%"><span class="name">Sports &amp; Outdoors</span><span class="track"><span class="fill" style="width:87%"></span></span><span class="val">87%</span></div>
+        <div class="bar" title="Patio, Lawn & Garden: 7.5%"><span class="name">Patio, Lawn &amp; Garden</span><span class="track"><span class="fill" style="width:7.5%"></span></span><span class="val">7.5%</span></div>
+        <div class="bar" title="Home & Kitchen: 3.8%"><span class="name">Home &amp; Kitchen</span><span class="track"><span class="fill" style="width:3.8%"></span></span><span class="val">3.8%</span></div>
+        <div class="bar" title="37 other departments: 1.8%"><span class="name muted">37 other departments</span><span class="track"><span class="fill dim" style="width:1.8%"></span></span><span class="val">1.8%</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:20px">Always all <b class="k">40 Amazon top-level departments</b>, adding up to 100%, in the same format for every event.</p>
+</section>
+
+<!-- 4 ============================================================ -->
+<section class="slide">
+  <div class="kicker">Examples · real test results</div>
+  <h2>Each event gets its own prior</h2>
+  <div class="cols c3 grow">
+    <div class="card"><div class="ev" style="font-size:21px">Baby shower</div><div class="occ">Sita's baby</div><p style="margin-top:10px">→ <b class="k">Baby 99.7%</b></p></div>
+    <div class="card"><div class="ev" style="font-size:21px">Kids' birthday party</div><div class="occ">Aarav turns 5</div><p style="margin-top:10px">→ <b class="k">Toys &amp; Games 98%</b></p></div>
+    <div class="card"><div class="ev" style="font-size:21px">Housewarming party</div><div class="occ">Anil's new flat</div><p style="margin-top:10px">→ <b class="k">Home &amp; Kitchen 95%</b></p></div>
+    <div class="card"><div class="ev" style="font-size:21px">Tree decorating night</div><div class="occ">Christmas</div><p style="margin-top:10px">→ <b class="k">Home &amp; Kitchen 99%</b></p></div>
+    <div class="card"><div class="ev" style="font-size:21px">Fishing trip</div><div class="occ">Dad's retirement</div><p style="margin-top:10px">→ <b class="k">Sports &amp; Outdoors 96%</b></p></div>
+    <div class="card soft"><div class="ev" style="font-size:21px">Hiking with the dogs</div><div class="occ">Maya's birthday</div><p style="margin-top:10px">→ <b class="k">Sports 71% · Pet Supplies 20%</b></p></div>
+  </div>
+  <p class="note">An event with two themes keeps a share for both (last card).</p>
+</section>
+
+<!-- 5 ============================================================ -->
+<section class="slide">
+  <div class="kicker">When the event says nothing specific</div>
+  <h2>"No signal" instead of a guess</h2>
+  <div class="cols c3 grow">
+    <div class="card warn"><span class="tag">Ram's birthday</span><div class="ev">Birthday party</div><p style="margin-top:10px">→ <b class="k">no signal</b></p></div>
+    <div class="card warn"><span class="tag">No occasion</span><div class="ev">Night out</div><p style="margin-top:10px">→ <b class="k">no signal</b></p></div>
+    <div class="card warn"><span class="tag">New Year</span><div class="ev">Get together</div><p style="margin-top:10px">→ <b class="k">no signal</b></p></div>
+  </div>
+  <div class="card" style="margin-top:24px">
+    <p style="font-size:20px">A separate check asks: <b class="k">"Does this event point to a particular kind of gift?"</b>
+      If not, the output says <b class="k">no signal</b> and carries no probabilities, so the recommendation system keeps using the
+      <b class="k">population prior</b> it has today.</p>
+  </div>
+</section>
+
+<!-- 6 ============================================================ -->
+<section class="slide">
+  <div class="kicker">Does it add lag?</div>
+  <h2>It runs on its own, when an event is saved, without touching the current system</h2>
+  <div class="time" style="margin-top:26px">
+    <div class="tp"><div class="dot">1</div><div class="when">When the event is saved</div><h3>Event text arrives</h3><p>Title, occasion, occasion type</p></div>
+    <div class="tp"><div class="dot">2</div><div class="when">Decision model</div><h3>Prior is computed</h3><p>About 5 seconds</p></div>
+    <div class="tp"><div class="dot">3</div><div class="when">Once</div><h3>Stored</h3><p>Re-used while the event text stays the same</p></div>
+    <div class="tp user"><div class="dot">4</div><div class="when">Whenever recommendations run</div><h3>Read from storage</h3><p>About 0.01 ms per event</p></div>
+  </div>
+  <div class="cols c3" style="margin-top:auto">
+    <div class="card stat"><div class="v">5.0 s</div><div class="k">per event (6 events in a row: 4.9–5.1 s)</div></div>
+    <div class="card stat"><div class="v">7.3 s</div><div class="k">first event after the model was idle (it loads first)</div></div>
+    <div class="card stat"><div class="v">~700</div><div class="k">events per hour on one laptop</div></div>
+  </div>
+  <p class="note" style="margin-top:14px">Measured on this laptop, Tev1 4B. The recommendation system only reads stored priors, so the two never wait on each other.</p>
+</section>
+
+<!-- 7 ============================================================ -->
+<section class="slide">
+  <div class="kicker">Does it add complication?</div>
+  <h2>It sits beside the recommender, not inside it</h2>
+  <div class="cols c2 grow">
+    <div class="card soft">
+      <h3>What it adds</h3>
+      <p style="font-size:19px">
+        • One local AI model (Tev1, ~4.6 GB, needs ~6 GB free memory)<br>
+        • One small program with no extra libraries<br>
+        • One database file of stored priors<br>
+        • One fixed output format: 40 probabilities, or "no signal"
+      </p>
+    </div>
+    <div class="card">
+      <h3>What it does not do</h3>
+      <p style="font-size:19px">
+        • Does not change the existing recommender<br>
+        • Does not send data to an outside AI service<br>
+        • Does not run while a recommendation is made<br>
+        • Never stores half-finished results: on a failure it stores "error" with no probabilities
+      </p>
+    </div>
+  </div>
+  <p class="note">Switching to a different AI model later is guarded by a built-in consistency check, so stored priors stay comparable.</p>
+</section>
+
+<!-- 8 ============================================================ -->
+<section class="slide">
+  <div class="kicker">Results so far · early testing</div>
+  <h2>Promising first results, still being tuned</h2>
+  <div class="cols c3 grow">
+    <div class="card stat"><div class="v">~7 / 10</div><div class="k">test events have the <b class="k">right department ranked first</b></div></div>
+    <div class="card stat"><div class="v">10 / 10</div><div class="k">general events marked "no signal" in a first test of the check</div></div>
+    <div class="card stat"><div class="v">~5 s</div><div class="k">to compute one event, in the background</div></div>
+  </div>
+  <div class="card warn" style="margin-top:22px">
+    <h3>Honest limits</h3>
+    <p>• Tested on 41 example events that we wrote ourselves, not yet on real user events.<br>
+       • Some misses: "Road trip" → Clothing, "Garden party" → Home &amp; Kitchen rather than Patio &amp; Garden.<br>
+       • The check wrongly marked 2 of 31 specific events as "no signal".</p>
+  </div>
+</section>
+
+<!-- 9 ============================================================ -->
+<section class="slide">
+  <div class="kicker">Next</div>
+  <h2>Finish events, then the same for relationships</h2>
+  <div class="cols c2 grow">
+    <div class="card"><span class="tag">Events</span><h3>To finish</h3>
+      <p style="font-size:19px">1. Label 200–300 real events from our users.<br>2. Re-tune and re-test on them.<br>3. Hand the stored priors to the recommendation system.</p></div>
+    <div class="card soft"><span class="tag">Relationships</span><h3>Same method</h3>
+      <p style="font-size:19px">A relationship prior (mom, colleague, partner…) can be made on the same engine with a new set of questions. Same output format, same storage, no extra lag.</p></div>
+  </div>
+</section>
+
+</div>
+
+<div id="bar"></div>
+<div id="num"></div>
+<div class="hint">← → to navigate</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  const bar = document.getElementById('bar');
+  const num = document.getElementById('num');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+
+  slides.forEach((_, k) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Slide ' + (k + 1));
+    b.onclick = (e) => { e.stopPropagation(); go(k); };
+    bar.appendChild(b);
+  });
+
+  function go(k) {
+    i = Math.max(0, Math.min(slides.length - 1, k));
+    slides.forEach((s, n) => s.classList.toggle('on', n === i));
+    [...bar.children].forEach((b, n) => b.classList.toggle('on', n === i));
+    num.textContent = (i + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  function fit() {
+    const s = Math.min(innerWidth / 1340, (innerHeight - 40) / 760);
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  addEventListener('resize', fit);
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+  stage.addEventListener('click', (e) => go(e.clientX > innerWidth / 2 ? i + 1 : i - 1));
+  fit(); go(i);
+</script>
+</body>
+</html>

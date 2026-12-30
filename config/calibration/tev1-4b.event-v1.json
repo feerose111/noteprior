@@ -1,0 +1,40 @@
+{
+  "model": "tev1:4b",
+  "version": "tev1:4b@2026-12-18",
+  "temperature": 0.9742,
+  "signal_threshold": 0.81,
+  "prompt_version": "event-v1",
+  "categories_version": "amazon-categories-2026-04-03",
+  "model_config_hash": "58c827657cd7",
+  "strategy": "w=1 round1",
+  "fitted_on": "data/reference_event.jsonl",
+  "n_items": 41,
+  "before": {
+    "ece_top1": 0.04976643791447051,
+    "cross_entropy": 0.7168640356602461,
+    "top1": 0.36
+  },
+  "after": {
+    "ece_top1": 0.04913257353131839,
+    "cross_entropy": 0.7164830841496375,
+    "top1": 0.36,
+    "no_signal_precision": 0.3225806451612903,
+    "no_signal_recall": 1.0
+  },
+  "crosscheck": {
+    "folds": [
+      {
+        "T": 0.1277,
+        "thr": 0.81,
+        "heldout_ece": 0.08330971330218451,
+        "heldout_ce": 2.30261977019048
+      },
+      {
+        "T": 1.1236,
+        "thr": 0.76,
+        "heldout_ece": 0.15871590601023416,
+        "heldout_ce": 0.39638479118167474
+      }
+    ]
+  }
+}

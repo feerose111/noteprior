@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noteprior: how it works</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #ffffff; --board: #fafbfc; --soft: #f1f3f6; --line: #dfe1e5; --line-strong: #b4b8bf;
+    --text: #191919; --text-2: #666666; --series-1: #257de0; --accent-soft: #e8f1fc;
+    --warn: #a15c00; --warn-soft: #fff4e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface: #151618; --board: #1b1c1f; --soft: #24262a; --line: #34363b; --line-strong: #565a61;
+      --text: #efefef; --text-2: #9c9c9c; --series-1: #338ced; --accent-soft: #1c2a3d;
+      --warn: #e0a54a; --warn-soft: #2e2516;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface); color: var(--text);
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 36px 22px 80px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: var(--text-2); margin: 0 0 26px; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .board { background: var(--board); border: 1px solid var(--line); border-radius: 14px;
+           padding: 22px 24px; margin: 22px 0; }
+  .board h2 { display: flex; align-items: center; gap: 12px; font-size: 19px; margin: 0 0 4px; }
+  .num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--series-1);
+         color: #fff; font-size: 15px; display: grid; place-items: center; }
+  .why { color: var(--text-2); margin: 0 0 14px 42px; }
+  .board ul { margin: 12px 0 0; padding-left: 20px; }
+  .board li { margin: 4px 0; }
+  .where { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .where span { color: var(--text-2); font-size: 13px; align-self: center; }
+  .chip { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft);
+          border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; color: var(--text); }
+
+  nav.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 14px 0 0; }
+  nav.steps a { display: flex; gap: 8px; align-items: center; text-decoration: none; color: var(--text);
+                border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 14px; background: var(--surface); }
+  nav.steps a:hover { border-color: var(--series-1); }
+  nav.steps .num { width: 22px; height: 22px; font-size: 12px; }
+
+  svg { width: 100%; height: auto; display: block; margin-top: 6px; }
+  svg text { fill: var(--text); font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .t2 { fill: var(--text-2); font-size: 12px; }
+  svg .mono { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--text); }
+  svg .b { font-weight: 600; }
+  svg .box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1; }
+  svg .hi { fill: var(--accent-soft); stroke: var(--series-1); stroke-width: 1.5; }
+  svg .dash { fill: none; stroke: var(--line-strong); stroke-dasharray: 4 4; }
+  svg .arrow { stroke: var(--text-2); stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+  svg .bar { fill: var(--series-1); }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); }
+  .tile .v { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tile .k { color: var(--text-2); font-size: 13px; }
+  .status { background: var(--warn-soft); border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0;
+            padding: 10px 14px; margin-top: 14px; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 6px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--text-2); font-weight: 600; }
+  footer { margin-top: 40px; color: var(--text-2); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+
+<!-- shared arrow head -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--text-2)"/>
+    </marker>
+  </defs>
+</svg>
+
+<h1>noteprior: how it works</h1>
+<p class="sub">A walk through the system, one step per board. The code is in <code>src/noteprior/</code>.</p>
+
+<!-- ================================================================ 0 big picture -->
+<section class="board" id="s0">
+  <h2><span class="num">0</span>The big picture</h2>
+  <p class="why">Text in, 40 probabilities out, stored for the recommender.</p>
+  <svg viewBox="0 0 860 200" role="img" aria-label="Two input kinds, person notes and event plus occasion, go into the same engine, which outputs 40 category probabilities into SQLite, read by the recommender.">
+    <rect class="box" x="10" y="20" width="230" height="64" rx="10"/>
+    <text class="b" x="26" y="46">Person note</text>
+    <text class="t2" x="26" y="67">"loves fishing, drinks coffee"</text>
+    <rect class="box" x="10" y="116" width="230" height="64" rx="10"/>
+    <text class="b" x="26" y="142">Event + occasion</text>
+    <text class="t2" x="26" y="163">"Camping weekend" · "Ram's birthday"</text>
+
+    <path class="arrow" d="M240 52 H300 V92 H326"/>
+    <path class="arrow" d="M240 148 H300 V108 H326"/>
+
+    <rect class="hi" x="330" y="60" width="200" height="80" rx="10"/>
+    <text class="b" x="430" y="94" text-anchor="middle">same engine</text>
+    <text class="t2" x="430" y="114" text-anchor="middle">asks Tev1, combines answers</text>
+
+    <path class="arrow" d="M530 100 H586"/>
+    <rect class="box" x="590" y="60" width="120" height="80" rx="10"/>
+    <text class="b" x="650" y="94" text-anchor="middle">40 scores</text>
+    <text class="t2" x="650" y="114" text-anchor="middle">sum = 1</text>
+
+    <path class="arrow" d="M710 100 H746"/>
+    <rect class="box" x="750" y="60" width="100" height="80" rx="10"/>
+    <text class="b" x="800" y="94" text-anchor="middle">SQLite</text>
+    <text class="t2" x="800" y="114" text-anchor="middle">→ recommender</text>
+  </svg>
+  <ul>
+    <li><b>person</b>: what this person is into.</li>
+    <li><b>event</b>: what gift a guest would bring.</li>
+    <li>Choose one with <code>--kind person</code> (default) or <code>--kind event</code>.</li>
+  </ul>
+  <nav class="steps">
+    <a href="#s1"><span class="num">1</span>Where the code is</a>
+    <a href="#s2"><span class="num">2</span>Read the input</a>
+    <a href="#s3"><span class="num">3</span>Build the text</a>
+    <a href="#s4"><span class="num">4</span>Ask the model</a>
+    <a href="#s5"><span class="num">5</span>Talk to Ollama</a>
+    <a href="#s6"><span class="num">6</span>Merge answers</a>
+    <a href="#s7"><span class="num">7</span>Mix &amp; decide</a>
+    <a href="#s8"><span class="num">8</span>Calibrate</a>
+    <a href="#s9"><span class="num">9</span>Store &amp; read</a>
+    <a href="#s10"><span class="num">10</span>Commands</a>
+    <a href="#s11"><span class="num">11</span>Config files</a>
+    <a href="#s12"><span class="num">12</span>Quality loop</a>
+    <a href="#s13"><span class="num">13</span>Results</a>
+    <a href="#s14"><span class="num">14</span>Other decision models</a>
+    <a href="#s15"><span class="num">15</span>Experiments</a>
+  </nav>
+</section>
+
+<!-- ================================================================ 1 code map -->
+<section class="board" id="s1">
+  <h2><span class="num">1</span>Where the code is</h2>
+  <p class="why">Seven small files, one job each.</p>
+  <svg viewBox="0 0 860 330" role="img" aria-label="Code map: cli.py calls config.py, scorer.py and store.py; scorer.py uses normalize.py and the adapters; evaluate.py uses scorer.py.">
+    <rect class="hi" x="330" y="14" width="200" height="56" rx="8"/>
+    <text class="mono" x="430" y="38" text-anchor="middle">cli.py</text>
+    <text class="t2" x="430" y="57" text-anchor="middle">commands, wires it together</text>
+
+    <path class="arrow" d="M370 70 V96 H120 V118"/>
+    <path class="arrow" d="M430 70 V118"/>
+    <path class="arrow" d="M490 70 V96 H740 V118"/>
+    <path class="arrow" d="M530 42 H636"/>
+
+    <rect class="box" x="20" y="122" width="200" height="56" rx="8"/>
+    <text class="mono" x="120" y="146" text-anchor="middle">config.py</text>
+    <text class="t2" x="120" y="165" text-anchor="middle">reads config/ files</text>
+
+    <rect class="box" x="330" y="122" width="200" height="56" rx="8"/>
+    <text class="mono" x="430" y="146" text-anchor="middle">scorer.py</text>
+    <text class="t2" x="430" y="165" text-anchor="middle">the scoring steps</text>
+
+    <rect class="box" x="640" y="122" width="200" height="56" rx="8"/>
+    <text class="mono" x="740" y="146" text-anchor="middle">store.py</text>
+    <text class="t2" x="740" y="165" text-anchor="middle">SQLite tables</text>
+
+    <rect class="box" x="640" y="14" width="200" height="56" rx="8"/>
+    <text class="mono" x="740" y="38" text-anchor="middle">evaluate.py</text>
+    <text class="t2" x="740" y="57" text-anchor="middle">metrics, calibration, gate</text>
+
+    <path class="arrow" d="M380 178 V218 H210 V238"/>
+    <path class="arrow" d="M480 178 V218 H600 V238"/>
+
+    <rect class="box" x="110" y="242" width="200" height="56" rx="8"/>
+    <text class="mono" x="210" y="266" text-anchor="middle">normalize.py</text>
+    <text class="t2" x="210" y="285" text-anchor="middle">clean, hash, split</text>
+
+    <rect class="box" x="480" y="242" width="250" height="56" rx="8"/>
+    <text class="mono" x="605" y="266" text-anchor="middle">adapters/</text>
+    <text class="t2" x="605" y="285" text-anchor="middle">base.py + ollama_systemone.py</text>
+  </svg>
+  <table>
+    <tr><th>file</th><th>job</th></tr>
+    <tr><td><code>cli.py</code></td><td>the <code>noteprior …</code> commands</td></tr>
+    <tr><td><code>config.py</code></td><td>loads settings, prompt file, model config, calibration</td></tr>
+    <tr><td><code>normalize.py</code></td><td>cleans text, makes <code>input_hash</code>, splits clauses</td></tr>
+    <tr><td><code>scorer.py</code></td><td>steps 3–8 below</td></tr>
+    <tr><td><code>adapters/</code></td><td>speaks to the model</td></tr>
+    <tr><td><code>store.py</code></td><td>saves and reads results</td></tr>
+    <tr><td><code>evaluate.py</code></td><td>accuracy, calibration fitting, gate</td></tr>
+  </table>
+</section>
+
+<!-- ================================================================ 2 input -->
+<section class="board" id="s2">
+  <h2><span class="num">2</span>Read the input</h2>
+  <p class="why">Keep only the fields we score, clean them, fingerprint them.</p>
+  <svg viewBox="0 0 860 170" role="img" aria-label="Raw JSON is filtered to scored fields, cleaned, and hashed into input_hash.">
+    <rect class="box" x="10" y="20" width="290" height="120" rx="8"/>
+    <text class="mono" x="26" y="48">{"person_id": "p1",</text>
+    <text class="mono" x="26" y="70"> "note": "  loves   fishing ",</text>
+    <text class="mono" x="26" y="92"> "vibe": "energetic"}</text>
+    <text class="t2" x="26" y="124">raw input</text>
+
+    <path class="arrow" d="M300 80 H346"/>
+    <rect class="hi" x="350" y="40" width="210" height="80" rx="8"/>
+    <text class="b" x="455" y="66" text-anchor="middle">normalize_input()</text>
+    <text class="t2" x="455" y="86" text-anchor="middle">keep note · trim spaces</text>
+    <text class="t2" x="455" y="104" text-anchor="middle">cut if too long</text>
+
+    <path class="arrow" d="M560 80 H606"/>
+    <rect class="box" x="610" y="20" width="240" height="120" rx="8"/>
+    <text class="mono" x="626" y="50">{"note": "loves fishing"}</text>
+    <text class="t2" x="626" y="80">input_hash = sha256(...)</text>
+    <text class="t2" x="626" y="104">vibe ignored</text>
+    <text class="t2" x="626" y="124">id kept aside</text>
+  </svg>
+  <ul>
+    <li>Which fields count is set per kind in <code>settings.toml</code>.</li>
+    <li>Same text → same hash → the result is reused, never recomputed.</li>
+  </ul>
+  <div class="where"><span>Code:</span>
+    <span class="chip">normalize.py:49 normalize_input</span>
+    <span class="chip">normalize.py:69 input_hash</span>
+    <span class="chip">scorer.py:435 Scorer.normalize</span>
+  </div>
+</section>
+
+<!-- ================================================================ 3 text -->
+<section class="board" id="s3">
+  <h2><span class="num">3</span>Build the text to score</h2>
+  <p class="why">Person notes are cut into clauses. Event fields are joined into one line.</p>
+  <svg viewBox="0 0 860 250" role="img" aria-label="Person note becomes whole note plus clauses; event fields become one joined text.">
+    <text class="b" x="10" y="24">person</text>
+    <rect class="box" x="10" y="36" width="250" height="54" rx="8"/>
+    <text class="t2" x="24" y="60">"fishing on weekends,</text>
+    <text class="t2" x="24" y="78">drinks coffee"</text>
+    <path class="arrow" d="M260 63 H306"/>
+    <rect class="hi" x="310" y="18" width="200" height="30" rx="6"/>
+    <text x="410" y="38" text-anchor="middle">whole note</text>
+    <rect class="box" x="310" y="54" width="200" height="30" rx="6"/>
+    <text x="410" y="74" text-anchor="middle">fishing on weekends</text>
+    <rect class="box" x="310" y="90" width="200" height="30" rx="6"/>
+    <text x="410" y="110" text-anchor="middle">drinks coffee</text>
+    <text class="t2" x="530" y="74">3 segments, each scored</text>
+
+    <text class="b" x="10" y="164">event</text>
+    <rect class="box" x="10" y="176" width="250" height="60" rx="8"/>
+    <text class="t2" x="24" y="198">event_title: Camping weekend</text>
+    <text class="t2" x="24" y="216">occasion_title: Ram's birthday</text>
+    <path class="arrow" d="M260 206 H306"/>
+    <rect class="hi" x="310" y="186" width="420" height="40" rx="6"/>
+    <text x="520" y="211" text-anchor="middle">"Event: Camping weekend. Occasion: Ram's birthday"</text>
+    <text class="t2" x="740" y="211">1 segment</text>
+  </svg>
+  <ul>
+    <li>Clauses let one note keep <b>several interests</b>.</li>
+    <li>Event titles are short, so they are read together, not split.</li>
+    <li>The rule comes from the prompt file: <code>segmentation</code> / <code>input_format</code>.</li>
+  </ul>
+  <div class="where"><span>Code:</span>
+    <span class="chip">scorer.py:375 segments_of</span>
+    <span class="chip">scorer.py:400 score_raw</span>
+    <span class="chip">normalize.py:74 split_clauses</span>
+  </div>
+</section>
+
+<!-- ================================================================ 4 ask -->
+<section class="board" id="s4">
+  <h2><span class="num">4</span>Ask the model</h2>
+  <p class="why">One request per segment, holding three questions.</p>
+  <svg viewBox="0 0 860 230" role="img" aria-label="One request contains the segment text and three questions: Group A with 20 categories plus none, Group B with 20 categories plus none, and a yes/no signal question.">
+    <rect class="box" x="10" y="80" width="190" height="60" rx="8"/>
+    <text class="b" x="105" y="105" text-anchor="middle">segment text</text>
+    <text class="t2" x="105" y="124" text-anchor="middle">"drinks coffee"</text>
+    <path class="arrow" d="M200 110 H246"/>
+
+    <rect class="dash" x="250" y="10" width="380" height="210" rx="12"/>
+    <text class="t2" x="266" y="32">one request</text>
+    <rect class="hi" x="266" y="44" width="348" height="46" rx="6"/>
+    <text class="b" x="282" y="64">Q1  Group A: 20 categories + "none"</text>
+    <text class="t2" x="282" y="81">Grocery, Kitchen, Home … Toys</text>
+    <rect class="hi" x="266" y="100" width="348" height="46" rx="6"/>
+    <text class="b" x="282" y="120">Q2  Group B: 20 categories + "none"</text>
+    <text class="t2" x="282" y="137">Electronics, Computers … Sports Collectibles</text>
+    <rect class="hi" x="266" y="156" width="348" height="46" rx="6"/>
+    <text class="b" x="282" y="176">Q3  Signal? yes / no</text>
+    <text class="t2" x="282" y="193">"does this say anything gift-useful?"</text>
+
+    <path class="arrow" d="M630 110 H676"/>
+    <rect class="box" x="680" y="50" width="170" height="120" rx="8"/>
+    <text class="b" x="696" y="76">answers</text>
+    <text class="t2" x="696" y="98">a probability per option</text>
+    <text class="t2" x="696" y="118">Grocery 0.94</text>
+    <text class="t2" x="696" y="136">none (B) 0.97</text>
+    <text class="t2" x="696" y="154">signal 0.96</text>
+  </svg>
+  <ul>
+    <li>Why two groups: Tev1 takes at most <b>24 options</b> per question.</li>
+    <li>Groups are fixed, never random. A model that takes 12 options gets 4 groups of 10.</li>
+    <li>All wording comes from <code>config/prompts/*.json</code>, the same for every model.</li>
+  </ul>
+  <div class="where"><span>Code:</span>
+    <span class="chip">scorer.py:90 make_groups</span>
+    <span class="chip">scorer.py:358 score_segment</span>
+  </div>
+</section>
+
+<!-- ================================================================ 5 adapter -->
+<section class="board" id="s5">
+  <h2><span class="num">5</span>Talk to Ollama</h2>
+  <p class="why">The adapter turns our questions into the model's format and checks the reply.</p>
+  <svg viewBox="0 0 860 200" role="img" aria-label="Adapter steps: check limits, look in cache, send with retries, validate answers, save to cache.">
+    <rect class="box" x="10" y="60" width="130" height="70" rx="8"/>
+    <text class="b" x="75" y="90" text-anchor="middle">check limits</text>
+    <text class="t2" x="75" y="110" text-anchor="middle">options · questions</text>
+    <path class="arrow" d="M140 95 H176"/>
+
+    <rect class="box" x="180" y="60" width="130" height="70" rx="8"/>
+    <text class="b" x="245" y="90" text-anchor="middle">cache?</text>
+    <text class="t2" x="245" y="110" text-anchor="middle">same request = free</text>
+    <path class="arrow" d="M310 95 H346"/>
+
+    <rect class="hi" x="350" y="60" width="150" height="70" rx="8"/>
+    <text class="b" x="425" y="90" text-anchor="middle">send to Ollama</text>
+    <text class="t2" x="425" y="110" text-anchor="middle">timeout · 3 retries</text>
+    <path class="arrow" d="M500 95 H536"/>
+
+    <rect class="box" x="540" y="60" width="140" height="70" rx="8"/>
+    <text class="b" x="610" y="90" text-anchor="middle">validate</text>
+    <text class="t2" x="610" y="110" text-anchor="middle">every option present</text>
+    <path class="arrow" d="M680 95 H716"/>
+
+    <rect class="box" x="720" y="60" width="130" height="70" rx="8"/>
+    <text class="b" x="785" y="90" text-anchor="middle">save to cache</text>
+    <text class="t2" x="785" y="110" text-anchor="middle">model_cache table</text>
+
+    <path class="arrow" d="M425 130 V156"/>
+    <rect class="dash" x="300" y="160" width="250" height="34" rx="8"/>
+    <text x="425" y="182" text-anchor="middle">still failing → error result, no scores</text>
+  </svg>
+  <ul>
+    <li><code>base.py</code>: the shared logic, for any model.</li>
+    <li><code>ollama_systemone.py</code>: Tev1's JSON only, <code>POST /v1/systemone</code>.</li>
+    <li>New model API = a new small adapter. Nothing else changes.</li>
+  </ul>
+  <div class="where"><span>Code:</span>
+    <span class="chip">adapters/base.py:126 ask</span>
+    <span class="chip">adapters/base.py:154 _ask_chunk</span>
+    <span class="chip">adapters/base.py:201 validate_answers</span>
+    <span class="chip">adapters/ollama_systemone.py:60 _request</span>
+  </div>
+</section>
+
+<!-- ================================================================ 6 merge -->
+<section class="board" id="s6">
+  <h2><span class="num">6</span>Merge the group answers</h2>
+  <p class="why">Turn two 21-option answers into one list of 40.</p>
+  <svg viewBox="0 0 860 190" role="img" aria-label="Group A answer and Group B answer are merged by multiplying each within-group probability by one minus P(none), then normalizing over 40 categories.">
+    <rect class="box" x="10" y="20" width="250" height="64" rx="8"/>
+    <text class="b" x="26" y="44">Group A</text>
+    <text class="t2" x="26" y="66">Grocery 0.94 · … · none 0.02</text>
+    <rect class="box" x="10" y="104" width="250" height="64" rx="8"/>
+    <text class="b" x="26" y="128">Group B</text>
+    <text class="t2" x="26" y="150">Electronics 0.01 · … · none 0.97</text>
+
+    <path class="arrow" d="M260 52 H300 V86 H326"/>
+    <path class="arrow" d="M260 136 H300 V102 H326"/>
+    <rect class="hi" x="330" y="50" width="290" height="88" rx="8"/>
+    <text class="b" x="475" y="80" text-anchor="middle">p × (1 − P(none))</text>
+    <text class="t2" x="475" y="102" text-anchor="middle">a group that says "none" counts little</text>
+    <text class="t2" x="475" y="120" text-anchor="middle">then scale all 40 to sum 1</text>
+
+    <path class="arrow" d="M620 94 H666"/>
+    <rect class="box" x="670" y="50" width="180" height="88" rx="8"/>
+    <text class="b" x="760" y="80" text-anchor="middle">40 scores</text>
+    <text class="t2" x="760" y="102" text-anchor="middle">for this segment</text>
+  </svg>
+  <div class="where"><span>Code:</span>
+    <span class="chip">scorer.py:115 merge_groups</span>
+    <span class="chip">scorer.py:144 combine_final (optional extra round)</span>
+  </div>
+</section>
+
+<!-- ================================================================ 7 mix -->
+<section class="board" id="s7">
+  <h2><span class="num">7</span>Mix segments and decide "no signal"</h2>
+  <p class="why">Drop the segments that say nothing useful, then blend the rest.</p>
+  <svg viewBox="0 0 860 220" role="img" aria-label="Segments with low signal are dropped; the whole note gets weight 0.25 and the clauses 0.75; if nothing is left, the result is no_signal.">
+    <rect class="box" x="10" y="20" width="220" height="40" rx="6"/>
+    <text x="24" y="45">whole note · signal 0.97</text>
+    <rect class="box" x="10" y="70" width="220" height="40" rx="6"/>
+    <text x="24" y="95">fishing … · signal 0.97</text>
+    <rect class="box" x="10" y="120" width="220" height="40" rx="6"/>
+    <text x="24" y="145">drinks coffee · signal 0.96</text>
+    <rect class="dash" x="10" y="170" width="220" height="40" rx="6"/>
+    <text class="t2" x="24" y="195">"very kind" · 0.14 → dropped</text>
+
+    <path class="arrow" d="M230 90 H296"/>
+    <rect class="hi" x="300" y="40" width="260" height="100" rx="8"/>
+    <text class="b" x="430" y="70" text-anchor="middle">blend</text>
+    <text class="t2" x="430" y="92" text-anchor="middle">0.25 × whole note</text>
+    <text class="t2" x="430" y="110" text-anchor="middle">+ 0.75 × clauses (by signal)</text>
+
+    <path class="arrow" d="M560 90 H606"/>
+    <rect class="box" x="610" y="40" width="240" height="100" rx="8"/>
+    <text class="b" x="730" y="72" text-anchor="middle">one distribution (example)</text>
+    <text class="t2" x="730" y="94" text-anchor="middle">Sports ≈ 0.45</text>
+    <text class="t2" x="730" y="112" text-anchor="middle">Grocery ≈ 0.40 …</text>
+
+    <rect class="dash" x="610" y="160" width="240" height="44" rx="8"/>
+    <text x="730" y="187" text-anchor="middle">nothing left → no_signal</text>
+  </svg>
+  <ul>
+    <li>Signal cutoff: person 0.59 (fitted). The event cutoff is being refitted (step 13).</li>
+    <li>The event kind has one segment, so it just passes through.</li>
+  </ul>
+  <div class="where"><span>Code:</span>
+    <span class="chip">scorer.py:243 field_distribution</span>
+    <span class="chip">scorer.py:414 distribution</span>
+  </div>
+</section>
+
+<!-- ================================================================ 8 calibrate -->
+<section class="board" id="s8">
+  <h2><span class="num">8</span>Calibrate and package</h2>
+  <p class="why">Make 0.7 mean "right about 70% of the time", whatever the model.</p>
+  <svg viewBox="0 0 860 170" role="img" aria-label="Distribution goes through temperature scaling and is packaged into the output contract.">
+    <rect class="box" x="10" y="45" width="180" height="70" rx="8"/>
+    <text class="b" x="100" y="75" text-anchor="middle">distribution</text>
+    <text class="t2" x="100" y="95" text-anchor="middle">from step 7</text>
+    <path class="arrow" d="M190 80 H236"/>
+
+    <rect class="hi" x="240" y="45" width="200" height="70" rx="8"/>
+    <text class="b" x="340" y="75" text-anchor="middle">temperature T</text>
+    <text class="t2" x="340" y="95" text-anchor="middle">p^(1/T), rescaled</text>
+    <path class="arrow" d="M440 80 H486"/>
+
+    <rect class="box" x="490" y="10" width="360" height="150" rx="8"/>
+    <text class="mono" x="506" y="36">no_signal: false</text>
+    <text class="mono" x="506" y="56">scores: {all 40, sum 1}</text>
+    <text class="mono" x="506" y="76">top: [[Sports, 0.45], …]</text>
+    <text class="mono" x="506" y="96">model · prompt_version</text>
+    <text class="mono" x="506" y="116">calibration_version</text>
+    <text class="mono" x="506" y="136">input_hash · created_at</text>
+  </svg>
+  <ul>
+    <li>T is fitted per model and prompt by <code>calibrate</code> (person: T = 0.73).</li>
+    <li>Saved in <code>config/calibration/&lt;model&gt;.&lt;prompt&gt;.json</code>.</li>
+  </ul>
+  <div class="where"><span>Code:</span>
+    <span class="chip">scorer.py:167 apply_temperature</span>
+    <span class="chip">scorer.py:440 classify</span>
+    <span class="chip">scorer.py:464 result</span>
+    <span class="chip">config.py:279 load_calibration</span>
+  </div>
+</section>
+
+<!-- ================================================================ 9 store -->
+<section class="board" id="s9">
+  <h2><span class="num">9</span>Store and read</h2>
+  <p class="why">Results are saved by exact version. The recommender reads one key only.</p>
+  <svg viewBox="0 0 860 240" role="img" aria-label="SQLite has four tables: subjects, results, model_cache and meta. lookup joins the subject's current hash with the production key.">
+    <rect class="box" x="10" y="20" width="200" height="80" rx="8"/>
+    <text class="b" x="26" y="46">subjects</text>
+    <text class="t2" x="26" y="68">kind · id → current text</text>
+    <text class="t2" x="26" y="86">+ input_hash</text>
+
+    <rect class="box" x="230" y="20" width="260" height="80" rx="8"/>
+    <text class="b" x="246" y="46">results</text>
+    <text class="t2" x="246" y="68">input_hash + model + versions</text>
+    <text class="t2" x="246" y="86">→ output JSON</text>
+
+    <rect class="box" x="510" y="20" width="160" height="80" rx="8"/>
+    <text class="b" x="526" y="46">model_cache</text>
+    <text class="t2" x="526" y="68">raw model answers</text>
+
+    <rect class="box" x="690" y="20" width="160" height="80" rx="8"/>
+    <text class="b" x="706" y="46">meta</text>
+    <text class="t2" x="706" y="68">production:person</text>
+    <text class="t2" x="706" y="86">production:event</text>
+
+    <path class="arrow" d="M110 100 V146 H296"/>
+    <path class="arrow" d="M360 100 V142"/>
+    <path class="arrow" d="M770 100 V146 H424"/>
+    <rect class="hi" x="300" y="146" width="120" height="48" rx="8"/>
+    <text class="b" x="360" y="175" text-anchor="middle">lookup(id)</text>
+
+    <path class="arrow" d="M420 170 H496"/>
+    <rect class="box" x="500" y="146" width="160" height="48" rx="8"/>
+    <text x="580" y="175" text-anchor="middle">result or None</text>
+    <text class="t2" x="500" y="218">None / no_signal / error → population prior</text>
+  </svg>
+  <ul>
+    <li>Edited text → new hash → the old result is never served.</li>
+    <li>New model or version → new key → results are never mixed.</li>
+  </ul>
+  <div class="where"><span>Code:</span>
+    <span class="chip">store.py:239 lookup</span>
+    <span class="chip">store.py:194 put_result</span>
+    <span class="chip">store.py:159 upsert_subject</span>
+    <span class="chip">cli.py:128 compute</span>
+  </div>
+</section>
+
+<!-- ================================================================ 10 commands -->
+<section class="board" id="s10">
+  <h2><span class="num">10</span>Commands</h2>
+  <p class="why">Each command is one function in <code>cli.py</code>.</p>
+  <table>
+    <tr><th>command</th><th>does</th><th>code</th></tr>
+    <tr><td><code>classify</code></td><td>one input → JSON</td><td><code>cli.py:200</code></td></tr>
+    <tr><td><code>batch</code></td><td>file in → file out, stored, resumable</td><td><code>cli.py:256</code></td></tr>
+    <tr><td><code>evaluate</code></td><td>accuracy on the reference set</td><td><code>cli.py:352</code></td></tr>
+    <tr><td><code>calibrate</code></td><td>fit T and the signal cutoff</td><td><code>cli.py:382</code></td></tr>
+    <tr><td><code>gate</code></td><td>new model vs. current: pass/fail</td><td><code>cli.py:428</code></td></tr>
+    <tr><td><code>backfill</code></td><td>recompute everyone with a model</td><td><code>cli.py:265</code></td></tr>
+    <tr><td><code>promote</code></td><td>switch what the recommender reads</td><td><code>cli.py:297</code></td></tr>
+  </table>
+  <svg viewBox="0 0 860 110" role="img" aria-label="Example: uv run noteprior --kind event classify --event Camping weekend --occasion Ram's birthday --occasion-type birthday.">
+    <rect class="box" x="10" y="14" width="840" height="80" rx="8"/>
+    <text class="mono" x="26" y="44">uv run noteprior --kind event classify \</text>
+    <text class="mono" x="46" y="70">--event "Camping weekend" --occasion "Ram's birthday" --occasion-type birthday</text>
+  </svg>
+</section>
+
+<!-- ================================================================ 11 config -->
+<section class="board" id="s11">
+  <h2><span class="num">11</span>Config files</h2>
+  <p class="why">Behaviour lives in files, not code.</p>
+  <svg viewBox="0 0 860 220" role="img" aria-label="Four config locations: settings.toml, prompts, models, calibration.">
+    <rect class="hi" x="10" y="20" width="200" height="180" rx="8"/>
+    <text class="mono" x="26" y="46">settings.toml</text>
+    <text class="t2" x="26" y="74">kinds: person, event</text>
+    <text class="t2" x="26" y="94">fields per kind</text>
+    <text class="t2" x="26" y="114">DB path</text>
+    <text class="t2" x="26" y="134">gate thresholds</text>
+    <text class="t2" x="26" y="154">production model</text>
+
+    <rect class="box" x="225" y="20" width="200" height="180" rx="8"/>
+    <text class="mono" x="241" y="46">prompts/</text>
+    <text class="t2" x="241" y="74">v1.json (person)</text>
+    <text class="t2" x="241" y="94">event-v1.json (event)</text>
+    <text class="t2" x="241" y="122">40 categories</text>
+    <text class="t2" x="241" y="142">question wording</text>
+    <text class="t2" x="241" y="162">split / join rules</text>
+
+    <rect class="box" x="440" y="20" width="200" height="180" rx="8"/>
+    <text class="mono" x="456" y="46">models/</text>
+    <text class="t2" x="456" y="74">tev1-4b.toml</text>
+    <text class="t2" x="456" y="94">endpoint · retries</text>
+    <text class="t2" x="456" y="114">max options: 24</text>
+    <text class="t2" x="456" y="134">max questions: 64</text>
+    <text class="t2" x="456" y="154">final round on/off</text>
+
+    <rect class="box" x="655" y="20" width="195" height="180" rx="8"/>
+    <text class="mono" x="671" y="46">calibration/</text>
+    <text class="t2" x="671" y="74">written by calibrate</text>
+    <text class="t2" x="671" y="94">T + signal cutoff</text>
+    <text class="t2" x="671" y="114">one per model</text>
+    <text class="t2" x="671" y="134">and prompt</text>
+  </svg>
+  <ul>
+    <li>Change a prompt file → bump its version → run <code>backfill</code>.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ 12 quality loop -->
+<section class="board" id="s12">
+  <h2><span class="num">12</span>Quality loop</h2>
+  <p class="why">Labelled examples tell us if it works, and keep models consistent.</p>
+  <svg viewBox="0 0 860 200" role="img" aria-label="Reference set feeds evaluate and calibrate; a new model must pass the gate, then backfill and promote.">
+    <rect class="box" x="10" y="20" width="180" height="70" rx="8"/>
+    <text class="b" x="100" y="48" text-anchor="middle">reference set</text>
+    <text class="t2" x="100" y="68" text-anchor="middle">labelled examples</text>
+    <path class="arrow" d="M190 55 H226"/>
+    <rect class="box" x="230" y="20" width="150" height="70" rx="8"/>
+    <text class="b" x="305" y="48" text-anchor="middle">evaluate</text>
+    <text class="t2" x="305" y="68" text-anchor="middle">accuracy</text>
+    <path class="arrow" d="M380 55 H416"/>
+    <rect class="box" x="420" y="20" width="150" height="70" rx="8"/>
+    <text class="b" x="495" y="48" text-anchor="middle">calibrate</text>
+    <text class="t2" x="495" y="68" text-anchor="middle">T + cutoff</text>
+
+    <text class="t2" x="10" y="130">new model:</text>
+    <rect class="hi" x="100" y="110" width="130" height="56" rx="8"/>
+    <text class="b" x="165" y="143" text-anchor="middle">gate</text>
+    <path class="arrow" d="M230 138 H276"/>
+    <text class="t2" x="253" y="130" text-anchor="middle">pass</text>
+    <rect class="box" x="280" y="110" width="150" height="56" rx="8"/>
+    <text class="b" x="355" y="143" text-anchor="middle">backfill</text>
+    <path class="arrow" d="M430 138 H476"/>
+    <rect class="box" x="480" y="110" width="150" height="56" rx="8"/>
+    <text class="b" x="555" y="143" text-anchor="middle">promote</text>
+  </svg>
+  <ul>
+    <li>Person examples: <code>data/reference.jsonl</code>. Event examples: <code>data/reference_event.jsonl</code>.</li>
+    <li>Both are mostly synthetic for now. Real labelled ones will replace them.</li>
+  </ul>
+  <div class="where"><span>Code:</span>
+    <span class="chip">evaluate.py:252 metrics</span>
+    <span class="chip">evaluate.py:375 fit_temperature</span>
+    <span class="chip">evaluate.py:337 fit_signal_threshold</span>
+    <span class="chip">evaluate.py:481 compare (gate)</span>
+  </div>
+</section>
+
+<!-- ================================================================ 13 results -->
+<section class="board" id="s13">
+  <h2><span class="num">13</span>Results so far</h2>
+  <p class="why">tev1:4b on this Mac, 2026-12-18.</p>
+
+  <h3 style="margin:10px 0 0;font-size:15px">Person notes (142 examples)</h3>
+  <div class="tiles">
+    <div class="tile"><div class="v">97.8%</div><div class="k">top-1</div></div>
+    <div class="tile"><div class="v">98.9%</div><div class="k">top-3</div></div>
+    <div class="tile"><div class="v">0.85</div><div class="k">multi-interest overlap</div></div>
+    <div class="tile"><div class="v">100%</div><div class="k">no-signal caught</div></div>
+    <div class="tile"><div class="v">~14 s</div><div class="k">per note</div></div>
+  </div>
+
+  <h3 style="margin:22px 0 0;font-size:15px">Event + occasion (41 examples)</h3>
+  <div class="tiles">
+    <div class="tile"><div class="v">~70%</div><div class="k">top-1 category</div></div>
+    <div class="tile"><div class="v">0.97</div><div class="k">signal check (new wording, test)</div></div>
+    <div class="tile"><div class="v">~5 s</div><div class="k">per event</div></div>
+  </div>
+
+  <h3 style="margin:22px 0 0;font-size:15px">Speed test (2026-12-21, no cache, real model calls)</h3>
+  <div class="tiles">
+    <div class="tile"><div class="v">7.3 s</div><div class="k">first event (model loads)</div></div>
+    <div class="tile"><div class="v">5.0 s</div><div class="k">per event after that (6 runs: 4.86–5.14 s)</div></div>
+    <div class="tile"><div class="v">0.01 ms</div><div class="k">read a stored prior (10,000 stored)</div></div>
+    <div class="tile"><div class="v">~700</div><div class="k">events per hour</div></div>
+  </div>
+  <ul>
+    <li>The model runs when an event is saved, on its own. Readers only hit SQLite, so nothing waits on the model.</li>
+    <li>The 5 s is paid once per event text; it is paid again only if the text changes.</li>
+    <li>The model is unloaded after use (<code>ollama stop tev1:4b</code>) to keep the machine cool.</li>
+  </ul>
+  <div class="status">
+    <b>Event kind: in progress.</b> The new signal wording is in <code>event-v1.json</code>, but calibration has not been re-run with it yet (~3–4 min).
+    In the speed test, "Baby shower", "Housewarming" and "Kids' party" came out no_signal: the old cutoff (0.81) is still in use. That is a correctness issue, not speed; re-running <code>noteprior --kind event calibrate</code> fixes it.
+    Misses to look at: "Road trip" → Clothing, "Garden party" → Home.
+  </div>
+  <div class="status">
+    <b>Person notes: known weak spot.</b> Two interests in one clause ("hiking with her dog") still pick one category.
+  </div>
+</section>
+
+<!-- ================================================================ 14 other models -->
+<section class="board" id="s14">
+  <h2><span class="num">14</span>Other decision models</h2>
+  <p class="why">Tev1 is the model in use, but nothing is tied to it. Any decision model that returns a probability for each option can be plugged in.</p>
+  <table>
+    <tr><th>the model's limit</th><th>set in <code>config/models/*.toml</code></th><th>what the code does with it</th></tr>
+    <tr><td>options per question</td><td><code>max_options_per_question</code></td><td>re-cuts the 40 categories into groups that fit (24 → 2 × 20, 12 → 4 × 10)</td></tr>
+    <tr><td>questions per request</td><td><code>max_questions_per_request</code></td><td>splits one ask into several requests</td></tr>
+    <tr><td>input length</td><td><code>max_input_tokens</code></td><td>shortens long notes so note + question fit</td></tr>
+    <tr><td>yes/no question type</td><td><code>native_yes_no</code></td><td>without it, the signal question is asked as a Yes / No choice</td></tr>
+    <tr><td>extra round</td><td><code>final_round</code>, <code>final_round_k</code></td><td>re-decides among the top k when a model needs it</td></tr>
+    <tr><td>probabilities</td><td><code>returns_probabilities</code></td><td>must be true: a model that only names a choice is refused</td></tr>
+  </table>
+  <ul>
+    <li>Same API (Ollama decision endpoint): add one model file, then <code>calibrate</code> → <code>gate</code> (must pass) → <code>backfill --promote</code>.</li>
+    <li>Different API: write one small adapter (subclass <code>Adapter</code>, implement <code>_request()</code>) and register it. Scoring, storage and the gate stay the same.</li>
+    <li>Each model's results are stored under its own key, so the recommender never mixes two models.</li>
+  </ul>
+  <div class="where"><span>Code:</span>
+    <span class="chip">config.py Capabilities</span>
+    <span class="chip">adapters/__init__.py ADAPTERS</span>
+    <span class="chip">adapters/base.py Adapter</span>
+  </div>
+</section>
+
+<!-- ================================================================ 15 experiments -->
+<section class="board" id="s15">
+  <h2><span class="num">15</span>Experiments</h2>
+  <p class="why">How the scoring settings were chosen, and how switching to a model with tighter limits was tested.</p>
+
+  <h3 style="margin:10px 0 0;font-size:15px">A. Strategy sweep: person notes, tev1:4b, 142 examples (2026-12-18)</h3>
+  <p style="margin:6px 0 0">Command: <code>noteprior evaluate --sweep</code>. Before calibration, signal cutoff 0.5.
+    <code>w</code> = weight on the whole note vs. its clauses; <code>round1</code> = one round; <code>final5</code> = an extra round over the top 5, combined by <code>replace</code> or <code>mean</code>.</p>
+  <table>
+    <tr><th>strategy</th><th>top-1</th><th>top-3</th><th>multi overlap</th><th>multi all in top N+1</th><th>ECE</th><th>cross-entropy</th></tr>
+    <tr><td><code>w=1 round1</code></td><td>0.978</td><td>0.989</td><td>0.713</td><td>0.867</td><td>0.067</td><td>0.508</td></tr>
+    <tr><td><code>w=1 final5:replace</code></td><td>0.967</td><td>0.989</td><td>0.613</td><td>0.933</td><td>0.058</td><td>0.530</td></tr>
+    <tr><td><code>w=1 final5:mean</code></td><td>0.989</td><td>0.989</td><td>0.681</td><td>0.933</td><td>0.068</td><td>0.485</td></tr>
+    <tr><td><code>w=0.75 round1</code></td><td>0.978</td><td>0.989</td><td>0.760</td><td>0.967</td><td>0.096</td><td>0.414</td></tr>
+    <tr><td><code>w=0.75 final5:replace</code></td><td>0.967</td><td>0.989</td><td>0.688</td><td>0.967</td><td>0.066</td><td>0.411</td></tr>
+    <tr><td><code>w=0.75 final5:mean</code></td><td>0.989</td><td>0.989</td><td>0.739</td><td>0.967</td><td>0.097</td><td>0.391</td></tr>
+    <tr><td><code>w=0.5 round1</code></td><td>0.978</td><td>0.989</td><td>0.806</td><td>0.967</td><td>0.113</td><td>0.411</td></tr>
+    <tr><td><code>w=0.5 final5:replace</code></td><td>0.978</td><td>0.989</td><td>0.763</td><td>1.000</td><td>0.092</td><td>0.397</td></tr>
+    <tr><td><code>w=0.5 final5:mean</code></td><td>0.989</td><td>0.989</td><td>0.797</td><td>1.000</td><td>0.116</td><td>0.387</td></tr>
+    <tr style="background:var(--accent-soft);font-weight:600"><td><code>w=0.25 round1</code> ← in use</td><td>0.978</td><td>0.989</td><td>0.850</td><td>0.967</td><td>0.133</td><td>0.421</td></tr>
+    <tr><td><code>w=0.25 final5:replace</code></td><td>0.978</td><td>0.989</td><td>0.835</td><td>1.000</td><td>0.105</td><td>0.403</td></tr>
+    <tr><td><code>w=0.25 final5:mean</code></td><td>0.989</td><td>0.989</td><td>0.854</td><td>1.000</td><td>0.127</td><td>0.396</td></tr>
+    <tr><td><code>w=0 round1</code></td><td>0.978</td><td>0.989</td><td>0.888</td><td>0.967</td><td>0.142</td><td>0.441</td></tr>
+    <tr><td><code>w=0 final5:replace</code></td><td>0.967</td><td>0.989</td><td>0.899</td><td>0.967</td><td>0.111</td><td>0.423</td></tr>
+    <tr><td><code>w=0 final5:mean</code></td><td>0.989</td><td>0.989</td><td>0.901</td><td>0.967</td><td>0.145</td><td>0.416</td></tr>
+  </table>
+  <ul>
+    <li>Top-1 barely moves (0.967–0.989), so the 4B is accurate from round 1 alone. The extra round adds at most +1.1 points and costs another request per segment.</li>
+    <li>The setting that matters is <code>w</code>: weighting the clauses more raises multi-interest overlap from 0.71 (w=1) to 0.89 (w=0).</li>
+    <li>No-signal precision was 1.000 and recall 0.818 in every row; calibration later raised recall to 1.000 (board 13).</li>
+    <li>In use: <code>w=0.25</code> (<code>config/prompts/v1.json</code>), round 1 only for tev1:4b (<code>config/models/tev1-4b.toml</code>).</li>
+  </ul>
+
+  <h3 style="margin:22px 0 0;font-size:15px">B. 12-option test: <code>tev1:4b/g12</code></h3>
+  <p style="margin:6px 0 0">The same Tev1 4B weights, with a config that pretends the model is more limited
+    (<code>config/models/tev1-4b-g12.toml</code>). Its job is to rehearse switching to a model that cannot take 24 options.</p>
+  <table>
+    <tr><th></th><th>tev1:4b (production)</th><th>tev1:4b/g12 (test)</th></tr>
+    <tr><td>options per question</td><td>24 → 2 groups of 20 + "none"</td><td>12 → 4 groups of 10 + "none"</td></tr>
+    <tr><td>signal question</td><td>native yes/no</td><td>asked as a Yes / No choice</td></tr>
+    <tr><td>extra round</td><td>off</td><td>on, top 5</td></tr>
+  </table>
+  <ul>
+    <li>What it checks: the generic option-splitting, the yes/no fallback, and whether <code>gate</code> catches the difference between the two setups.</li>
+    <li>Run: <code>noteprior calibrate --model tev1:4b/g12</code>, then <code>noteprior gate --candidate tev1:4b/g12</code>.</li>
+    <li>The automated tests cover the same code paths against a mock model, with 8 options and 2 questions per request, and a gate that must fail on a different model.</li>
+  </ul>
+  <div class="status">
+    <b>Results not recorded yet.</b> g12 has no calibration file, and its gate output was not saved. Add the numbers here after the run above.
+  </div>
+</section>
+
+<footer>noteprior · person prompt v1 · event prompt event-v1 · amazon-categories-2026-04-03 · how to run: README.md</footer>
+</main>
+</body>
+</html>

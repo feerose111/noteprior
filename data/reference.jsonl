@@ -1,0 +1,142 @@
+{"id": "seed-001", "fields": {"note": "likes coffee with less sugar"}, "kind": "single", "expected": {"Grocery & Gourmet Food": 1.0}, "also_ok": ["Kitchen & Dining"], "source": "test_results.csv"}
+{"id": "seed-002", "fields": {"note": "drinks green tea every morning, no milk"}, "kind": "single", "expected": {"Grocery & Gourmet Food": 1.0}, "also_ok": ["Kitchen & Dining"], "source": "test_results.csv"}
+{"id": "seed-003", "fields": {"note": "big fan of dark chocolate, the bitter kind"}, "kind": "single", "expected": {"Grocery & Gourmet Food": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-004", "fields": {"note": "spicy food lover, puts hot sauce on everything"}, "kind": "single", "expected": {"Grocery & Gourmet Food": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-005", "fields": {"note": "vegan, avoids dairy and gluten"}, "kind": "single", "expected": {"Grocery & Gourmet Food": 1.0}, "also_ok": ["Health & Household"], "source": "test_results.csv"}
+{"id": "seed-006", "fields": {"note": "snacks on almonds and trail mix all day"}, "kind": "single", "expected": {"Grocery & Gourmet Food": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-007", "fields": {"note": "loves baking sourdough on weekends"}, "kind": "single", "expected": {"Kitchen & Dining": 1.0}, "also_ok": ["Grocery & Gourmet Food"], "source": "test_results.csv"}
+{"id": "seed-008", "fields": {"note": "makes espresso at home, very picky about the grind"}, "kind": "single", "expected": {"Kitchen & Dining": 1.0}, "also_ok": ["Grocery & Gourmet Food"], "source": "test_results.csv"}
+{"id": "seed-009", "fields": {"note": "always cooking big family dinners, cast iron fan"}, "kind": "single", "expected": {"Kitchen & Dining": 1.0}, "also_ok": ["Home & Kitchen"], "source": "test_results.csv"}
+{"id": "seed-010", "fields": {"note": "drinks a lot of water, always carries a bottle"}, "kind": "single", "expected": {"Kitchen & Dining": 1.0}, "also_ok": ["Sports & Outdoors"], "source": "test_results.csv"}
+{"id": "seed-011", "fields": {"note": "loves scented candles and cozy blankets"}, "kind": "single", "expected": {"Home & Kitchen": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-012", "fields": {"note": "really into minimalist home decor, neutral colours"}, "kind": "single", "expected": {"Home & Kitchen": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-013", "fields": {"note": "hates clutter, organizes everything into labeled boxes"}, "kind": "single", "expected": {"Home & Kitchen": 1.0}, "also_ok": ["Office Products"], "source": "test_results.csv"}
+{"id": "seed-014", "fields": {"note": "always cold at night, uses two duvets"}, "kind": "single", "expected": {"Home & Kitchen": 1.0}, "also_ok": ["Clothing, Shoes & Jewelry"], "source": "test_results.csv"}
+{"id": "seed-015", "fields": {"note": "takes vitamin D and fish oil daily"}, "kind": "single", "expected": {"Health & Household": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-016", "fields": {"note": "bad back, uses a heating pad after work"}, "kind": "single", "expected": {"Health & Household": 1.0}, "also_ok": ["Home & Kitchen"], "source": "test_results.csv"}
+{"id": "seed-017", "fields": {"note": "into meditation and aromatherapy oils"}, "kind": "single", "expected": {"Health & Household": 1.0}, "also_ok": ["Beauty & Personal Care", "Home & Kitchen"], "source": "test_results.csv"}
+{"id": "seed-018", "fields": {"note": "tracks sleep, struggles with insomnia"}, "kind": "single", "expected": {"Health & Household": 1.0}, "also_ok": ["Electronics"], "source": "test_results.csv"}
+{"id": "seed-019", "fields": {"note": "skincare obsessed, 10 step routine"}, "kind": "single", "expected": {"Beauty & Personal Care": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-020", "fields": {"note": "wears red lipstick every day"}, "kind": "single", "expected": {"Beauty & Personal Care": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-021", "fields": {"note": "grows a beard and takes good care of it"}, "kind": "single", "expected": {"Beauty & Personal Care": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-022", "fields": {"note": "loves perfume, especially floral scents"}, "kind": "single", "expected": {"Beauty & Personal Care": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-023", "fields": {"note": "paints her nails every week"}, "kind": "single", "expected": {"Beauty & Personal Care": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-024", "fields": {"note": "wears only black clothes, oversized hoodies"}, "kind": "single", "expected": {"Clothing, Shoes & Jewelry": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-025", "fields": {"note": "collects watches, prefers automatic ones"}, "kind": "single", "expected": {"Clothing, Shoes & Jewelry": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-026", "fields": {"note": "sneakerhead, always buys limited editions"}, "kind": "single", "expected": {"Clothing, Shoes & Jewelry": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-027", "fields": {"note": "loves silver jewelry, small earrings"}, "kind": "single", "expected": {"Clothing, Shoes & Jewelry": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-028", "fields": {"note": "always wears baseball caps"}, "kind": "single", "expected": {"Clothing, Shoes & Jewelry": 1.0}, "also_ok": ["Sports & Outdoors"], "source": "test_results.csv"}
+{"id": "seed-029", "fields": {"note": "expecting her first baby in march"}, "kind": "single", "expected": {"Baby": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-030", "fields": {"note": "new dad, son is 3 months old"}, "kind": "single", "expected": {"Baby": 1.0}, "also_ok": ["Toys & Games"], "source": "test_results.csv"}
+{"id": "seed-031", "fields": {"note": "has two golden retrievers, treats them like kids"}, "kind": "single", "expected": {"Pet Supplies": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-032", "fields": {"note": "cat lady, has 3 cats"}, "kind": "single", "expected": {"Pet Supplies": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-033", "fields": {"note": "keeps a saltwater aquarium"}, "kind": "single", "expected": {"Pet Supplies": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-034", "fields": {"note": "grows tomatoes and herbs in the backyard"}, "kind": "single", "expected": {"Patio, Lawn & Garden": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-035", "fields": {"note": "loves grilling steaks on the weekend"}, "kind": "single", "expected": {"Patio, Lawn & Garden": 1.0}, "also_ok": ["Kitchen & Dining"], "source": "test_results.csv"}
+{"id": "seed-036", "fields": {"note": "spends evenings on the patio with a fire pit"}, "kind": "single", "expected": {"Patio, Lawn & Garden": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-037", "fields": {"note": "does woodworking in his garage"}, "kind": "single", "expected": {"Tools & Home Improvement": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-038", "fields": {"note": "always fixing things around the house, DIY guy"}, "kind": "single", "expected": {"Tools & Home Improvement": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-039", "fields": {"note": "knits scarves for everyone"}, "kind": "single", "expected": {"Arts, Crafts & Sewing": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-040", "fields": {"note": "paints watercolor landscapes"}, "kind": "single", "expected": {"Arts, Crafts & Sewing": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-041", "fields": {"note": "loves scrapbooking family photos"}, "kind": "single", "expected": {"Arts, Crafts & Sewing": 1.0}, "also_ok": ["Camera & Photo Products"], "source": "test_results.csv"}
+{"id": "seed-042", "fields": {"note": "bullet journal addict, loves nice pens"}, "kind": "single", "expected": {"Office Products": 1.0}, "also_ok": ["Arts, Crafts & Sewing"], "source": "test_results.csv"}
+{"id": "seed-043", "fields": {"note": "works from home, desk is always messy"}, "kind": "single", "expected": {"Office Products": 1.0}, "also_ok": ["Computers & Accessories", "Home & Kitchen"], "source": "test_results.csv"}
+{"id": "seed-044", "fields": {"note": "car guy, details his car every sunday"}, "kind": "single", "expected": {"Automotive": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-045", "fields": {"note": "rides a motorcycle on weekends"}, "kind": "single", "expected": {"Automotive": 1.0}, "also_ok": ["Sports & Outdoors"], "source": "test_results.csv"}
+{"id": "seed-046", "fields": {"note": "road trips a lot, lives in his car"}, "kind": "single", "expected": {"Automotive": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-047", "fields": {"note": "runs marathons"}, "kind": "single", "expected": {"Sports & Outdoors": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-048", "fields": {"note": "goes fishing every saturday at the lake"}, "kind": "single", "expected": {"Sports & Outdoors": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-049", "fields": {"note": "into yoga and pilates"}, "kind": "single", "expected": {"Sports & Outdoors": 1.0}, "also_ok": ["Health & Household"], "source": "test_results.csv"}
+{"id": "seed-050", "fields": {"note": "camping and hiking whenever possible"}, "kind": "single", "expected": {"Sports & Outdoors": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-051", "fields": {"note": "plays golf with his work friends"}, "kind": "single", "expected": {"Sports & Outdoors": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-052", "fields": {"note": "lifts weights 5 days a week"}, "kind": "single", "expected": {"Sports & Outdoors": 1.0}, "also_ok": ["Health & Household"], "source": "test_results.csv"}
+{"id": "seed-053", "fields": {"note": "loves lego, builds big sets"}, "kind": "single", "expected": {"Toys & Games": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-054", "fields": {"note": "board game nights every friday"}, "kind": "single", "expected": {"Toys & Games": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-055", "fields": {"note": "does 1000 piece jigsaw puzzles"}, "kind": "single", "expected": {"Toys & Games": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-056", "fields": {"note": "kid loves dinosaurs and trucks"}, "kind": "single", "expected": {"Toys & Games": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-057", "fields": {"note": "always listening to podcasts with noise cancelling headphones"}, "kind": "single", "expected": {"Electronics": 1.0}, "also_ok": ["Audible Books & Originals"], "source": "test_results.csv"}
+{"id": "seed-058", "fields": {"note": "smart home nerd, automates everything"}, "kind": "single", "expected": {"Electronics": 1.0}, "also_ok": ["Amazon Devices & Accessories"], "source": "test_results.csv"}
+{"id": "seed-059", "fields": {"note": "loves his big screen TV and surround sound"}, "kind": "single", "expected": {"Electronics": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-060", "fields": {"note": "builds his own gaming PC"}, "kind": "single", "expected": {"Computers & Accessories": 1.0}, "also_ok": ["Video Games"], "source": "test_results.csv"}
+{"id": "seed-061", "fields": {"note": "programmer, uses a mechanical keyboard"}, "kind": "single", "expected": {"Computers & Accessories": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-062", "fields": {"note": "always on her phone, drops it a lot"}, "kind": "single", "expected": {"Cell Phones & Accessories": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-063", "fields": {"note": "phone battery always dying"}, "kind": "single", "expected": {"Cell Phones & Accessories": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-064", "fields": {"note": "into photography, shoots with a mirrorless camera"}, "kind": "single", "expected": {"Camera & Photo Products": 1.0}, "also_ok": ["Electronics"], "source": "test_results.csv"}
+{"id": "seed-065", "fields": {"note": "loves her kindle, reads every night"}, "kind": "single", "expected": {"Amazon Devices & Accessories": 1.0}, "also_ok": ["Kindle Store"], "source": "test_results.csv"}
+{"id": "seed-066", "fields": {"note": "plays playstation every night"}, "kind": "single", "expected": {"Video Games": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-067", "fields": {"note": "nintendo switch fan, loves zelda"}, "kind": "single", "expected": {"Video Games": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-068", "fields": {"note": "reads thrillers and mystery novels"}, "kind": "single", "expected": {"Books": 1.0}, "also_ok": ["Kindle Store"], "source": "test_results.csv"}
+{"id": "seed-069", "fields": {"note": "loves cookbooks, has a whole shelf"}, "kind": "single", "expected": {"Books": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-070", "fields": {"note": "history buff, reads about world war 2"}, "kind": "single", "expected": {"Books": 1.0}, "also_ok": ["Movies & TV", "Kindle Store"], "source": "test_results.csv"}
+{"id": "seed-071", "fields": {"note": "listens to audiobooks on her commute"}, "kind": "single", "expected": {"Audible Books & Originals": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-072", "fields": {"note": "movie buff, collects blu-rays"}, "kind": "single", "expected": {"Movies & TV": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-073", "fields": {"note": "binge watches crime series"}, "kind": "single", "expected": {"Movies & TV": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-074", "fields": {"note": "collects vinyl records, jazz mostly"}, "kind": "single", "expected": {"CDs & Vinyl": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-075", "fields": {"note": "plays guitar in a band"}, "kind": "single", "expected": {"Musical Instruments": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-076", "fields": {"note": "learning piano at 40"}, "kind": "single", "expected": {"Musical Instruments": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-077", "fields": {"note": "collects old coins"}, "kind": "single", "expected": {"Collectible Coins": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-078", "fields": {"note": "star wars superfan, collects memorabilia"}, "kind": "single", "expected": {"Entertainment Collectibles": 1.0}, "also_ok": ["Toys & Games"], "source": "test_results.csv"}
+{"id": "seed-079", "fields": {"note": "collects signed baseballs and sports cards"}, "kind": "single", "expected": {"Sports Collectibles": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "seed-080", "fields": {"note": "hard to shop for, prefers to pick things himself"}, "kind": "single", "expected": {"Gift Cards": 1.0}, "also_ok": [], "source": "test_results.csv"}
+{"id": "multi-001", "fields": {"note": "loves fishing and coffee"}, "kind": "multi", "expected": {"Sports & Outdoors": 0.5, "Grocery & Gourmet Food": 0.5}, "source": "synthetic"}
+{"id": "multi-002", "fields": {"note": "loves fishing on weekends, likes coffee with less sugar, always on her phone"}, "kind": "multi", "expected": {"Sports & Outdoors": 0.3333, "Grocery & Gourmet Food": 0.3333, "Cell Phones & Accessories": 0.3333}, "source": "synthetic"}
+{"id": "multi-003", "fields": {"note": "plays guitar and reads fantasy novels"}, "kind": "multi", "expected": {"Musical Instruments": 0.5, "Books": 0.5}, "source": "synthetic"}
+{"id": "multi-004", "fields": {"note": "has two cats, drinks wine on fridays"}, "kind": "multi", "expected": {"Pet Supplies": 0.5, "Grocery & Gourmet Food": 0.5}, "source": "synthetic"}
+{"id": "multi-005", "fields": {"note": "grows tomatoes in the backyard, plays golf on sundays"}, "kind": "multi", "expected": {"Patio, Lawn & Garden": 0.5, "Sports & Outdoors": 0.5}, "source": "synthetic"}
+{"id": "multi-006", "fields": {"note": "runs marathons, always listening to audiobooks"}, "kind": "multi", "expected": {"Sports & Outdoors": 0.5, "Audible Books & Originals": 0.5}, "source": "synthetic"}
+{"id": "multi-007", "fields": {"note": "skincare obsessed and loves board game nights"}, "kind": "multi", "expected": {"Beauty & Personal Care": 0.5, "Toys & Games": 0.5}, "source": "synthetic"}
+{"id": "multi-008", "fields": {"note": "car guy who also collects vinyl records"}, "kind": "multi", "expected": {"Automotive": 0.5, "CDs & Vinyl": 0.5}, "source": "synthetic"}
+{"id": "multi-009", "fields": {"note": "new mom, loves her yoga classes"}, "kind": "multi", "expected": {"Baby": 0.5, "Sports & Outdoors": 0.5}, "source": "synthetic"}
+{"id": "multi-010", "fields": {"note": "plays playstation every night and snacks on chips"}, "kind": "multi", "expected": {"Video Games": 0.5, "Grocery & Gourmet Food": 0.5}, "source": "synthetic"}
+{"id": "multi-011", "fields": {"note": "does woodworking in the garage, history buff who reads about ww2"}, "kind": "multi", "expected": {"Tools & Home Improvement": 0.5, "Books": 0.5}, "source": "synthetic"}
+{"id": "multi-012", "fields": {"note": "paints watercolors, has a golden retriever"}, "kind": "multi", "expected": {"Arts, Crafts & Sewing": 0.5, "Pet Supplies": 0.5}, "source": "synthetic"}
+{"id": "multi-013", "fields": {"note": "programmer with a mechanical keyboard, into rock climbing"}, "kind": "multi", "expected": {"Computers & Accessories": 0.5, "Sports & Outdoors": 0.5}, "source": "synthetic"}
+{"id": "multi-014", "fields": {"note": "loves scented candles, takes vitamin D daily"}, "kind": "multi", "expected": {"Home & Kitchen": 0.5, "Health & Household": 0.5}, "source": "synthetic"}
+{"id": "multi-015", "fields": {"note": "collects old coins and star wars memorabilia"}, "kind": "multi", "expected": {"Collectible Coins": 0.5, "Entertainment Collectibles": 0.5}, "source": "synthetic"}
+{"id": "multi-016", "fields": {"note": "binge watches crime series, lives in oversized hoodies"}, "kind": "multi", "expected": {"Movies & TV": 0.5, "Clothing, Shoes & Jewelry": 0.5}, "source": "synthetic"}
+{"id": "multi-017", "fields": {"note": "learning piano, phone battery always dying"}, "kind": "multi", "expected": {"Musical Instruments": 0.5, "Cell Phones & Accessories": 0.5}, "source": "synthetic"}
+{"id": "multi-018", "fields": {"note": "camping every summer, loves lego"}, "kind": "multi", "expected": {"Sports & Outdoors": 0.5, "Toys & Games": 0.5}, "source": "synthetic"}
+{"id": "multi-019", "fields": {"note": "makes espresso at home and wears silver jewelry"}, "kind": "multi", "expected": {"Kitchen & Dining": 0.5, "Clothing, Shoes & Jewelry": 0.5}, "source": "synthetic"}
+{"id": "multi-020", "fields": {"note": "rides a motorcycle, loves spicy food"}, "kind": "multi", "expected": {"Automotive": 0.5, "Grocery & Gourmet Food": 0.5}, "source": "synthetic"}
+{"id": "multi-021", "fields": {"note": "keeps a saltwater aquarium; photographer with a mirrorless camera"}, "kind": "multi", "expected": {"Pet Supplies": 0.5, "Camera & Photo Products": 0.5}, "source": "synthetic"}
+{"id": "multi-022", "fields": {"note": "knits scarves, also loves crime novels"}, "kind": "multi", "expected": {"Arts, Crafts & Sewing": 0.5, "Books": 0.5}, "source": "synthetic"}
+{"id": "multi-023", "fields": {"note": "plays golf, cooks big family dinners in cast iron, smart home nerd"}, "kind": "multi", "expected": {"Sports & Outdoors": 0.3333, "Kitchen & Dining": 0.3333, "Electronics": 0.3333}, "source": "synthetic"}
+{"id": "multi-024", "fields": {"note": "into yoga, reads thrillers, has a dog"}, "kind": "multi", "expected": {"Sports & Outdoors": 0.3333, "Books": 0.3333, "Pet Supplies": 0.3333}, "source": "synthetic"}
+{"id": "multi-025", "fields": {"note": "spends weekends hiking with her dog"}, "kind": "multi", "expected": {"Sports & Outdoors": 0.5, "Pet Supplies": 0.5}, "source": "synthetic"}
+{"id": "multi-026", "fields": {"note": "reads mystery novels with a cup of green tea"}, "kind": "multi", "expected": {"Books": 0.5, "Grocery & Gourmet Food": 0.5}, "source": "synthetic"}
+{"id": "multi-027", "fields": {"note": "loves dark chocolate and painting her nails"}, "kind": "multi", "expected": {"Grocery & Gourmet Food": 0.5, "Beauty & Personal Care": 0.5}, "source": "synthetic"}
+{"id": "multi-028", "fields": {"note": "dog lover who runs every morning"}, "kind": "multi", "expected": {"Pet Supplies": 0.5, "Sports & Outdoors": 0.5}, "source": "synthetic"}
+{"id": "multi-029", "fields": {"note": "expecting a baby in may, binge watches cooking shows"}, "kind": "multi", "expected": {"Baby": 0.5, "Movies & TV": 0.5}, "source": "synthetic"}
+{"id": "multi-030", "fields": {"note": "bullet journals every night and plays the ukulele"}, "kind": "multi", "expected": {"Office Products": 0.5, "Musical Instruments": 0.5}, "source": "synthetic"}
+{"id": "mixed-001", "fields": {"note": "very kind, always smiling, loves gardening"}, "kind": "single", "expected": {"Patio, Lawn & Garden": 1.0}, "also_ok": [], "source": "synthetic"}
+{"id": "mixed-002", "fields": {"note": "quiet guy, works in accounting, plays golf"}, "kind": "single", "expected": {"Sports & Outdoors": 1.0}, "also_ok": [], "source": "synthetic"}
+{"id": "mixed-003", "fields": {"note": "my sister, 32, lives in Kathmandu, obsessed with skincare"}, "kind": "single", "expected": {"Beauty & Personal Care": 1.0}, "also_ok": [], "source": "synthetic"}
+{"id": "mixed-004", "fields": {"note": "funny and loud, big lego fan"}, "kind": "single", "expected": {"Toys & Games": 1.0}, "also_ok": [], "source": "synthetic"}
+{"id": "mixed-005", "fields": {"note": "board games, puzzles and card games"}, "kind": "single", "expected": {"Toys & Games": 1.0}, "also_ok": [], "source": "synthetic"}
+{"id": "mixed-006", "fields": {"note": "coffee, tea and hot chocolate lover"}, "kind": "single", "expected": {"Grocery & Gourmet Food": 1.0}, "also_ok": ["Kitchen & Dining"], "source": "synthetic"}
+{"id": "mixed-007", "fields": {"note": "drinks green tea, no milk, no sugar"}, "kind": "single", "expected": {"Grocery & Gourmet Food": 1.0}, "also_ok": ["Kitchen & Dining"], "source": "synthetic"}
+{"id": "mixed-008", "fields": {"note": "reads thrillers, mysteries and true crime"}, "kind": "single", "expected": {"Books": 1.0}, "also_ok": ["Kindle Store"], "source": "synthetic"}
+{"id": "mixed-009", "fields": {"note": "a cyclist, rides every weekend, also does triathlons"}, "kind": "single", "expected": {"Sports & Outdoors": 1.0}, "also_ok": [], "source": "synthetic"}
+{"id": "mixed-010", "fields": {"note": "tall, wears glasses, collects vinyl"}, "kind": "single", "expected": {"CDs & Vinyl": 1.0}, "also_ok": [], "source": "synthetic"}
+{"id": "nosig-001", "fields": {"note": "very kind, always smiling"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-002", "fields": {"note": "my best friend from college"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-003", "fields": {"note": "born in 1990, lives in Pokhara"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-004", "fields": {"note": "hard worker, very loyal"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-005", "fields": {"note": "shy at first but warm once you know her"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-006", "fields": {"note": "my boss"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-007", "fields": {"note": "energetic"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-008", "fields": {"note": "calm and patient"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-009", "fields": {"note": "we met at work in 2019"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-010", "fields": {"note": "has a great laugh"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-011", "fields": {"note": "turning 40 next month"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-012", "fields": {"note": "my uncle on my mother's side"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-013", "fields": {"note": "honest, a bit stubborn"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-014", "fields": {"note": "introvert"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-015", "fields": {"note": "the neighbour across the street"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-016", "fields": {"note": "she is my grandmother"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-017", "fields": {"note": "generous and thoughtful"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-018", "fields": {"note": "moved to Canada last year"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-019", "fields": {"note": "always busy"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-020", "fields": {"note": "loyal friend, helped me move"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-021", "fields": {"note": "kind heart, good listener"}, "kind": "no_signal", "expected": null, "source": "synthetic"}
+{"id": "nosig-022", "fields": {"note": "n/a"}, "kind": "no_signal", "expected": null, "source": "synthetic"}

@@ -1,0 +1,1 @@
+"""Note-based category prior."""

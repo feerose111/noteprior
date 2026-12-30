@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environment and tool caches
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+.env.*
+
+# Local runtime data (rebuilt by the CLI; holds cached model answers and stored results)
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+
+# Run outputs; findings are kept in report.html
+runs/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+
+.presentation.html

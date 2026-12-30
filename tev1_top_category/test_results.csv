@@ -1,0 +1,81 @@
+note,expected,also_ok,0.8b_category,0.8b_score,0.8b_correct,4b_category,4b_score,4b_correct,4b_2nd,4b_2nd_score
+likes coffee with less sugar,Grocery & Gourmet Food,Kitchen & Dining,Grocery & Gourmet Food,1.0,True,Grocery & Gourmet Food,0.968,True,Kitchen & Dining,0.029
+"drinks green tea every morning, no milk",Grocery & Gourmet Food,Kitchen & Dining,Grocery & Gourmet Food,1.0,True,Grocery & Gourmet Food,0.993,True,Kitchen & Dining,0.003
+"big fan of dark chocolate, the bitter kind",Grocery & Gourmet Food,,Grocery & Gourmet Food,0.978,True,Grocery & Gourmet Food,0.998,True,Books,0.0
+"spicy food lover, puts hot sauce on everything",Grocery & Gourmet Food,,Grocery & Gourmet Food,1.0,True,Grocery & Gourmet Food,0.995,True,Kitchen & Dining,0.002
+"vegan, avoids dairy and gluten",Grocery & Gourmet Food,Health & Household,Grocery & Gourmet Food,0.971,True,Grocery & Gourmet Food,0.988,True,Books,0.005
+snacks on almonds and trail mix all day,Grocery & Gourmet Food,,Grocery & Gourmet Food,1.0,True,Grocery & Gourmet Food,0.997,True,Musical Instruments,0.0
+loves baking sourdough on weekends,Kitchen & Dining,Grocery & Gourmet Food,Grocery & Gourmet Food,0.999,True,Kitchen & Dining,0.949,True,Grocery & Gourmet Food,0.044
+"makes espresso at home, very picky about the grind",Kitchen & Dining,Grocery & Gourmet Food,Grocery & Gourmet Food,0.766,True,Kitchen & Dining,0.965,True,Grocery & Gourmet Food,0.03
+"always cooking big family dinners, cast iron fan",Kitchen & Dining,Home & Kitchen,Kitchen & Dining,0.866,True,Kitchen & Dining,0.971,True,Grocery & Gourmet Food,0.015
+"drinks a lot of water, always carries a bottle",Kitchen & Dining,Sports & Outdoors,Grocery & Gourmet Food,0.606,False,Kitchen & Dining,0.944,True,Grocery & Gourmet Food,0.05
+loves scented candles and cozy blankets,Home & Kitchen,,Home & Kitchen,1.0,True,Home & Kitchen,0.997,True,Books,0.001
+"really into minimalist home decor, neutral colours",Home & Kitchen,,Home & Kitchen,0.999,True,Home & Kitchen,0.998,True,Books,0.001
+"hates clutter, organizes everything into labeled boxes",Home & Kitchen,Office Products,Home & Kitchen,0.691,True,Home & Kitchen,0.988,True,Computers & Accessories,0.004
+"always cold at night, uses two duvets",Home & Kitchen,"Clothing, Shoes & Jewelry",Home & Kitchen,0.985,True,Home & Kitchen,0.997,True,Sports Collectibles,0.0
+takes vitamin D and fish oil daily,Health & Household,,Health & Household,0.997,True,Health & Household,0.997,True,Books,0.001
+"bad back, uses a heating pad after work",Health & Household,Home & Kitchen,Health & Household,0.91,True,Health & Household,0.536,True,Home & Kitchen,0.397
+into meditation and aromatherapy oils,Health & Household,Beauty & Personal Care; Home & Kitchen,Beauty & Personal Care,0.92,True,Health & Household,0.64,True,Home & Kitchen,0.318
+"tracks sleep, struggles with insomnia",Health & Household,Electronics,Health & Household,0.993,True,Health & Household,0.68,True,Electronics,0.294
+"skincare obsessed, 10 step routine",Beauty & Personal Care,,Beauty & Personal Care,1.0,True,Beauty & Personal Care,0.994,True,Home & Kitchen,0.003
+wears red lipstick every day,Beauty & Personal Care,,Beauty & Personal Care,0.999,True,Beauty & Personal Care,0.996,True,Home & Kitchen,0.001
+grows a beard and takes good care of it,Beauty & Personal Care,,Beauty & Personal Care,1.0,True,Beauty & Personal Care,0.985,True,Home & Kitchen,0.01
+"loves perfume, especially floral scents",Beauty & Personal Care,,Beauty & Personal Care,1.0,True,Beauty & Personal Care,0.996,True,Home & Kitchen,0.002
+paints her nails every week,Beauty & Personal Care,,Beauty & Personal Care,1.0,True,Beauty & Personal Care,0.989,True,Home & Kitchen,0.009
+"wears only black clothes, oversized hoodies","Clothing, Shoes & Jewelry",,"Clothing, Shoes & Jewelry",0.999,True,"Clothing, Shoes & Jewelry",0.997,True,Sports Collectibles,0.0
+"collects watches, prefers automatic ones","Clothing, Shoes & Jewelry",,"Clothing, Shoes & Jewelry",0.786,True,"Clothing, Shoes & Jewelry",0.995,True,Entertainment Collectibles,0.001
+"sneakerhead, always buys limited editions","Clothing, Shoes & Jewelry",,"Clothing, Shoes & Jewelry",0.976,True,"Clothing, Shoes & Jewelry",0.991,True,Sports Collectibles,0.003
+"loves silver jewelry, small earrings","Clothing, Shoes & Jewelry",,"Clothing, Shoes & Jewelry",1.0,True,"Clothing, Shoes & Jewelry",0.998,True,Entertainment Collectibles,0.0
+always wears baseball caps,"Clothing, Shoes & Jewelry",Sports & Outdoors,"Clothing, Shoes & Jewelry",0.995,True,"Clothing, Shoes & Jewelry",0.988,True,Sports & Outdoors,0.003
+expecting her first baby in march,Baby,,Baby,0.999,True,Baby,0.973,True,Books,0.021
+"new dad, son is 3 months old",Baby,Toys & Games,Baby,0.882,True,Baby,0.988,True,Books,0.006
+"has two golden retrievers, treats them like kids",Pet Supplies,,Pet Supplies,0.99,True,Pet Supplies,0.995,True,Books,0.001
+"cat lady, has 3 cats",Pet Supplies,,Pet Supplies,0.999,True,Pet Supplies,0.995,True,Books,0.001
+keeps a saltwater aquarium,Pet Supplies,,Pet Supplies,0.991,True,Pet Supplies,0.996,True,Home & Kitchen,0.001
+grows tomatoes and herbs in the backyard,"Patio, Lawn & Garden",,"Patio, Lawn & Garden",0.996,True,"Patio, Lawn & Garden",0.996,True,Books,0.001
+loves grilling steaks on the weekend,"Patio, Lawn & Garden",Kitchen & Dining,Grocery & Gourmet Food,1.0,False,"Patio, Lawn & Garden",0.805,True,Kitchen & Dining,0.19
+spends evenings on the patio with a fire pit,"Patio, Lawn & Garden",,"Patio, Lawn & Garden",0.999,True,"Patio, Lawn & Garden",0.977,True,Home & Kitchen,0.012
+does woodworking in his garage,Tools & Home Improvement,,Tools & Home Improvement,0.654,True,"Arts, Crafts & Sewing",0.805,False,Tools & Home Improvement,0.145
+"always fixing things around the house, DIY guy",Tools & Home Improvement,,Health & Household,0.854,False,Tools & Home Improvement,0.992,True,Home & Kitchen,0.002
+knits scarves for everyone,"Arts, Crafts & Sewing",,"Arts, Crafts & Sewing",0.844,True,"Arts, Crafts & Sewing",0.644,True,"Clothing, Shoes & Jewelry",0.274
+paints watercolor landscapes,"Arts, Crafts & Sewing",,"Arts, Crafts & Sewing",0.995,True,"Arts, Crafts & Sewing",0.933,True,Camera & Photo Products,0.045
+loves scrapbooking family photos,"Arts, Crafts & Sewing",Camera & Photo Products,"Arts, Crafts & Sewing",0.976,True,"Arts, Crafts & Sewing",0.534,True,Camera & Photo Products,0.448
+"bullet journal addict, loves nice pens",Office Products,"Arts, Crafts & Sewing",Office Products,0.996,True,Office Products,0.982,True,Books,0.009
+"works from home, desk is always messy",Office Products,Computers & Accessories; Home & Kitchen,Home & Kitchen,0.505,True,Office Products,0.638,True,Computers & Accessories,0.273
+"car guy, details his car every sunday",Automotive,,Automotive,0.989,True,Automotive,0.992,True,Books,0.004
+rides a motorcycle on weekends,Automotive,Sports & Outdoors,Automotive,0.637,True,Automotive,0.955,True,Sports & Outdoors,0.04
+"road trips a lot, lives in his car",Automotive,,Automotive,0.903,True,Automotive,0.63,True,Sports & Outdoors,0.346
+runs marathons,Sports & Outdoors,,Sports & Outdoors,1.0,True,Sports & Outdoors,0.914,True,Sports Collectibles,0.079
+goes fishing every saturday at the lake,Sports & Outdoors,,Sports & Outdoors,1.0,True,Sports & Outdoors,0.994,True,Books,0.002
+into yoga and pilates,Sports & Outdoors,Health & Household,Sports & Outdoors,0.996,True,Sports & Outdoors,0.987,True,Books,0.004
+camping and hiking whenever possible,Sports & Outdoors,,Sports & Outdoors,1.0,True,Sports & Outdoors,0.994,True,Camera & Photo Products,0.002
+plays golf with his work friends,Sports & Outdoors,,Sports & Outdoors,0.996,True,Sports & Outdoors,0.92,True,"Patio, Lawn & Garden",0.046
+lifts weights 5 days a week,Sports & Outdoors,Health & Household,Sports & Outdoors,1.0,True,Sports & Outdoors,0.991,True,Sports Collectibles,0.002
+"loves lego, builds big sets",Toys & Games,,Toys & Games,1.0,True,Toys & Games,0.995,True,Sports Collectibles,0.001
+board game nights every friday,Toys & Games,,Toys & Games,1.0,True,Toys & Games,0.774,True,Video Games,0.215
+does 1000 piece jigsaw puzzles,Toys & Games,,Toys & Games,0.996,True,Toys & Games,0.975,True,Books,0.01
+kid loves dinosaurs and trucks,Toys & Games,,Toys & Games,0.912,True,Toys & Games,0.977,True,Baby,0.011
+always listening to podcasts with noise cancelling headphones,Electronics,Audible Books & Originals,Electronics,0.926,True,Electronics,0.664,True,Home & Kitchen,0.147
+"smart home nerd, automates everything",Electronics,Amazon Devices & Accessories,Electronics,0.779,True,Electronics,0.446,True,Tools & Home Improvement,0.401
+loves his big screen TV and surround sound,Electronics,,Movies & TV,0.661,False,Electronics,0.726,True,Appliances,0.159
+builds his own gaming PC,Computers & Accessories,Video Games,Computers & Accessories,0.993,True,Computers & Accessories,0.971,True,Tools & Home Improvement,0.013
+"programmer, uses a mechanical keyboard",Computers & Accessories,,Computers & Accessories,0.995,True,Computers & Accessories,0.611,True,Office Products,0.385
+"always on her phone, drops it a lot",Cell Phones & Accessories,,Cell Phones & Accessories,0.901,True,Cell Phones & Accessories,0.968,True,Office Products,0.012
+phone battery always dying,Cell Phones & Accessories,,Electronics,0.771,False,Cell Phones & Accessories,0.979,True,Tools & Home Improvement,0.009
+"into photography, shoots with a mirrorless camera",Camera & Photo Products,Electronics,Camera & Photo Products,0.959,True,Camera & Photo Products,0.746,True,"Arts, Crafts & Sewing",0.244
+"loves her kindle, reads every night",Amazon Devices & Accessories,Kindle Store,Amazon Devices & Accessories,0.997,True,Kindle Store,0.813,True,Amazon Devices & Accessories,0.14
+plays playstation every night,Video Games,,Video Games,0.999,True,Video Games,0.887,True,Toys & Games,0.108
+"nintendo switch fan, loves zelda",Video Games,,Video Games,0.776,True,Video Games,0.586,True,Toys & Games,0.412
+reads thrillers and mystery novels,Books,Kindle Store,Books,0.988,True,Books,0.982,True,Office Products,0.004
+"loves cookbooks, has a whole shelf",Books,,Books,0.747,True,Books,0.758,True,Kitchen & Dining,0.157
+"history buff, reads about world war 2",Books,Movies & TV; Kindle Store,Books,0.721,True,Books,0.971,True,Kindle Store,0.017
+listens to audiobooks on her commute,Audible Books & Originals,,Audible Books & Originals,1.0,True,Audible Books & Originals,0.99,True,Automotive,0.004
+"movie buff, collects blu-rays",Movies & TV,,Movies & TV,0.734,True,Movies & TV,0.99,True,Toys & Games,0.004
+binge watches crime series,Movies & TV,,Movies & TV,0.814,True,Movies & TV,0.978,True,Toys & Games,0.012
+"collects vinyl records, jazz mostly",CDs & Vinyl,,CDs & Vinyl,1.0,True,CDs & Vinyl,0.989,True,"Arts, Crafts & Sewing",0.006
+plays guitar in a band,Musical Instruments,,Musical Instruments,0.996,True,Musical Instruments,0.855,True,"Arts, Crafts & Sewing",0.131
+learning piano at 40,Musical Instruments,,Digital Educational Resources,0.695,False,Musical Instruments,0.819,True,"Arts, Crafts & Sewing",0.176
+collects old coins,Collectible Coins,,Collectible Coins,0.997,True,Collectible Coins,0.812,True,"Arts, Crafts & Sewing",0.114
+"star wars superfan, collects memorabilia",Entertainment Collectibles,Toys & Games,Entertainment Collectibles,0.999,True,Entertainment Collectibles,0.894,True,"Arts, Crafts & Sewing",0.045
+collects signed baseballs and sports cards,Sports Collectibles,,Sports Collectibles,0.999,True,Sports Collectibles,0.599,True,Sports & Outdoors,0.398
+"hard to shop for, prefers to pick things himself",Gift Cards,,Grocery & Gourmet Food,0.451,False,"Clothing, Shoes & Jewelry",0.706,False,Kitchen & Dining,0.066
